@@ -1,6 +1,6 @@
 # iconbase
 
-> An icon database for architecture diagrams — for people and for agents. 18,798 icons across 49 categories, keyed so that the key reads like the picture. Every icon knows where it came from and under what terms it may be used.
+> An icon database for architecture diagrams — for people and for agents. 18,664 icons across 49 categories, keyed so that the key reads like the picture. Every icon knows where it came from and under what terms it may be used.
 
 ## What you can get
 
@@ -18,23 +18,23 @@
 
 ## Keys
 
-`<cat>:<concept>` is the alias — it always resolves to the currently recommended version of that concept in that category.
-`<cat>/v<n>:<concept>` is one specific version.
+`<cat>:<concept>` is the key — the official name of that concept in that category. There is exactly
+one icon per key: the version that was picked in review. Versions (`v0`, `v1`, …) are review
+history and live only in the review area, not in the published catalogue.
 
-Read keys from `search-index.json`. Don't guess them: there are 18,798 of them, and a wrong key is a 404.
+Read keys from `search-index.json`. Don't guess them: there are 18,664 of them, and a wrong key is a 404.
 
 ## Fetching
 
 ```sh
 # one icon
-curl -O https://x-cmd.com/iconbase/i/infra/v0/server.svg
+curl -O https://x-cmd.com/iconbase/i/infra/server.svg
 
 # several at once — { "id": "data:image/svg+xml;base64,…" }
 curl 'https://x-cmd.com/iconbase/api/icons.json?ids=infra:server,db:locked'
 ```
 
-- When the key carries a version the path follows it: `infra/v0:server` → `i/infra/v0/server.svg`.
-- The alias and the specific version both resolve; the alias points at the recommended version's file.
+- The path follows the key: `infra:server` → `i/infra/server.svg`.
 - To embed an icon in SVG, HTML, slides or a document, use the data URI endpoint (`ids=`, comma separated).
 - The catalogue is split into shards of at most 80 icons. `index.json` says which shards each package has; `search-index.json` gives the shard of every icon.
 

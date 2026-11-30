@@ -15,7 +15,7 @@ https://x-cmd.com/iconbase/i/<cat>/<concept>.svg
 
 **键名就是语义。** `<cat>:<concept>` 里 cat 是分类(按**素材从哪来、许可怎么算**分),concept 是概念名。键名读出来就是画面:`db:locked` = 数据库 + 锁,`infra:disk-array` = 磁盘阵列。
 
-**别名指向推荐版。** 自绘的分类会迭代,`<cat>:<concept>` 永远给你当前推荐的那一版;要钉死某一版写全 `<cat>/v<n>:<concept>`。
+**一个键一幅图。** 自绘的分类会迭代(v0 → v1 是每轮评审打出来的),但**发布出去只有选中的那一版**,键名就是正式名 `<cat>:<concept>`。旧稿只在评审那边,不进发布的目录。
 
 **许可写在数据里。** 每张图标都知道自己从哪来、什么条款 —— 自绘的是 Apache-2.0,厂商的是原厂 SVG 原样(商标归权利人),品牌图形带来源给的逐图���许可。
 
@@ -95,14 +95,13 @@ https://x-cmd.com/iconbase/i/<cat>/<concept>.svg
 
 ```sh
 # 单个图标文件
-curl -O https://x-cmd.com/iconbase/i/infra/v0/server.svg
+curl -O https://x-cmd.com/iconbase/i/infra/server.svg
 
 # 一次拿多个,返回 { id: "data:image/svg+xml;base64,…" }
 curl 'https://x-cmd.com/iconbase/api/icons.json?ids=infra:server,db:locked'
 ```
 
-- 键名带版本时路径跟着走:`infra/v0:server` → `i/infra/v0/server.svg`。
-- 别名与具体版本两个键都取得到,别名指向的就是推荐版本那份文件。
+- 路径跟着键名走:`infra:server` → `i/infra/server.svg`。
 - 想把图标内嵌进 SVG、PPT 或 HTML,用 data URI 接口(`ids=` 逗号分隔)。
 - 想看一枚图标的完整信息(名字、许可、出处、相关图标),打开 `https://x-cmd.com/iconbase/icon/<键名>` —— 那是服务端渲染的,agent 也能直接读。
 - 命令行(`iconbase`):`search <词>`、`get <键名>`、`compose <方式> --icon X --rl Y`、`icons --ids a,b`。
@@ -116,26 +115,26 @@ curl 'https://x-cmd.com/iconbase/api/icons.json?ids=infra:server,db:locked'
 
 | 想表达 | 怎么合成 |
 | --- | --- |
-| 某个团队 | `/draw/icon-text?icon=people/v0:team&text=IBM` —— 一堆人 + 文字标签 |
-| 某个角色的团队 | `/draw/icon-text?icon=people/v0:lawyer&text=IBM` —— 主体图形一换,语义就不同 |
-| 一个生态 | `/draw/icon-text?icon=people/v0:crowd&text=(vue)` |
-| 主体 + 版本 | `/draw/icon-text?icon=people/v0:team&text=IBM v2` |
-| 框里放东西 | `/draw/in?icon=frame/v0:browser&in=vis/v0:bar` —— 白板、显示器、终端各有一块内容区 |
-| 角上挂状态标 | `/draw/badge?icon=infra/v0:server&ll=@common/v0:star` —— 角标里也能放图标 |
+| 某个团队 | `/draw/icon-text?icon=people:team&text=IBM` —— 一堆人 + 文字标签 |
+| 某个角色的团队 | `/draw/icon-text?icon=people:lawyer&text=IBM` —— 主体图形一换,语义就不同 |
+| 一个生态 | `/draw/icon-text?icon=people:crowd&text=(vue)` |
+| 主体 + 版本 | `/draw/icon-text?icon=people:team&text=IBM v2` |
+| 框里放东西 | `/draw/in?icon=frame:browser&in=vis:bar` —— 白板、显示器、终端各有一块内容区 |
+| 角上挂状态标 | `/draw/badge?icon=infra:server&ll=@common:star` —— 角标里也能放图标 |
 
 **用文字标签,不用别人的 logo 图形** —— 这是指示性使用里最稳的一档:
 品牌名作为普通文字出现,用的是文字,不是商标图形,也不碰著作权。
 
 角标(`/draw/badge`)适合**计数与状态**(`rl=v2` 右上角一个「v2」的小气泡)——
 那是它本来的用法。但拿它挂品牌名会盖住主体图形,不好看:
-`?icon=people/v0:team&ru=IBM` 那个气泡正好压在中间那个人的头上。
+`?icon=people:team&ru=IBM` 那个气泡正好压在中间那个人的头上。
 **挂品牌名用 `icon-text`。**
 
 角标也能**挂图标**:`@` 后面写图标 id。图标角标**不带圆框** —— 图形自己的形状就是底,
 融进底图里(文字角标是深底白字,反过来:再套一圈底就把主体盖住了)。
 角点键 `lu= ru= ll= rl=` 各挂一枚,能混着挂;还有一位 `c=` —— 压在图形正中(不是角上):
-`?icon=infra/v0:server&ll=@common/v0:star&rl=@common/v0:flag&ru=3&scale=0.8` —— 收藏、国别、计数,各占一角。
-正中的那位:`?icon=infra/v0:server&c=@common/v0:flag` —— 旗压在图形正中。
+`?icon=infra:server&ll=@common:star&rl=@common:flag&ru=3&scale=0.8` —— 收藏、国别、计数,各占一角。
+正中的那位:`?icon=infra:server&c=@common:flag` —— 旗压在图形正中。
 `scale=` 调角标大小(0.5~2)。
 
 **哪些图标适合被合成** —— 分片清单(manifest.<分类>.<片号>.json)的 `compose` 字段写着:上下、框内嵌图这两种搭配。
@@ -150,7 +149,7 @@ curl 'https://x-cmd.com/iconbase/api/icons.json?ids=infra:server,db:locked'
 | | 键名 | 拿到什么 |
 | --- | --- | --- |
 | 别名 | `infra:server` | 该分类**当前推荐**的版本 |
-| 具体版本 | `infra/v0:server` | 钉死那一版 |
+| 具体版本 | `infra:server` | 钉死那一版 |
 
 推荐版是**人的决定**,记在 `versions.json`;不是自动取最高版本。新画一版进来,老版仍在,别名先不动。
 
@@ -173,7 +172,7 @@ curl 'https://x-cmd.com/iconbase/api/icons.json?ids=infra:server,db:locked'
 | 动哪里 | 规则 |
 | --- | --- |
 | `icons/<cat>/[v<n>/]<concept>.svg` | 单行、24×24、自包含;文件名 = 概念名(小写连字符) |
-| `catalog.tsv` | `<id>\t<中文>\t<English>` 三列;**只写具体版本的键**(`infra/v0:server`)—— 别名由构建生成,写别名构建报错 |
+| `catalog.tsv` | `<id>\t<中文>\t<English>` 三列;**只写具体版本的键**(`infra:server`)—— 别名由构建生成,写别名构建报错 |
 
 **特殊情况才动**:`versions.json`(版本化分类登记推荐版)、`cats.json`(新建分类)、
 `star.tsv`(每类挑 2 个)。
