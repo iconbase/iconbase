@@ -171,7 +171,7 @@ curl 'https://x-cmd.com/iconbase/api/icons.json?ids=infra:server,db:locked'
 
 | 动哪里 | 规则 |
 | --- | --- |
-| `icons/<cat>/[v<n>/]<concept>.svg` | 单行、24×24、自包含;文件名 = 概念名(小写连字符) |
+| `icons/<cat>/<concept>.svg` | 单行、24×24、自包含;文件名 = 概念名(小写连字符) |
 | `catalog.tsv` | `<id>\t<中文>\t<English>` 三列;**只写具体版本的键**(`infra:server`)—— 别名由构建生成,写别名构建报错 |
 
 **特殊情况才动**:`versions.json`(版本化分类登记推荐版)、`cats.json`(新建分类)、

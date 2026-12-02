@@ -65,7 +65,7 @@ https://x-cmd.com/iconbase/draw/stack?icons=<id1>,<id2>&layout=h
 ```
 
 键名规范:`<cat>:<concept>` 是别名(指向该分类当前推荐的版本),
-`<cat>/v<n>:<concept>` 是具体版本。清单在 `search-index.json` 里,
+键就是正式名,一个键一幅图。清单在 `search-index.json` 里,
 [象形合成 Gallery](https://x-cmd.com/iconbase/compose) 有可复制的例子。
 
 ## 相关
