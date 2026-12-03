@@ -42,6 +42,8 @@ const own = new Set(
     .map(([k]) => k),
 );
 
+// 正式名:版本化分类的键去掉 /v<n> —— 发布出去只有正式名
+const officialId = (id) => id.replace(/\/v\d+:/, ':');
 const esc = (s) =>
   String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -78,7 +80,7 @@ for (const cat of own) {
         description: desc,
         subject: kws,
         rights: CATS[cat]?.license || 'Apache-2.0',
-        source: `https://x-cmd.com/iconbase/icon/${id}`,
+        source: `https://x-cmd.com/iconbase/icon/${officialId(id)}`, // 正式名(不带版本)
       };
       const metaXml = `<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${esc(meta.title)}</dc:title><dc:description>${esc(meta.description)}</dc:description>${
         meta.subject.length ? `<dc:subject>${esc(meta.subject.join(', '))}</dc:subject>` : ''
