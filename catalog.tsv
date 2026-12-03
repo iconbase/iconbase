@@ -263,14 +263,11 @@ food/v0:egg	鸡蛋	Egg
 food/v0:rice	米饭	Rice
 food/v0:noodle	面条	Noodles
 food/v0:fish	鱼(食材)	Fish
-brand:openai	OpenAI	OpenAI
 si:anthropic	Anthropic	Anthropic
 si:claude	Claude	Claude
 si:deepseek	DeepSeek	DeepSeek
 si:googlegemini	Google Gemini	Google Gemini
 si:mistralai	Mistral AI	Mistral AI
-brand:chatgpt	ChatGPT	ChatGPT
-brand:grok	Grok(xAI)	Grok(xAI)
 
 
 dev/v0:requirement	需求	Requirement

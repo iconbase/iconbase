@@ -103,15 +103,18 @@ Simple Icons 的图形是 CC0 ✓(著作权干净),但**商标还是各家的** 
 
 **只收 SVG**:构建时发现非 SVG 的图标文件直接报错(其它格式不接受)。
 
-## 品牌图形(icons/brand/、icons/bootstrap/)
+## 品牌图形(icons/bootstrap/ 与服务仓的私有目录)
 
-这两类目录里的图标是**第三方品牌的图形**:
+这些图标是**第三方品牌的图形**:
 
-- `icons/brand/` —— 取自品牌方官方渠道(项目自己的仓库、官方素材页)、
-  [Simple Icons](https://simpleicons.org)(CC0)、或 [Wikimedia Commons](https://commons.wikimedia.org)
-  (公有领域模板 + 商标标记,见 `licenses/wikimedia-commons/`)
+- `brand` 那一类(OpenAI / ChatGPT / Grok)—— 源数据放在**服务仓的私有目录**
+  (`iconbase/service` 的 `private-icons/`):图形是商标图形,公开仓里不放它们,
+  但站点照常提供 —— 记录留在这儿,下架时从那个目录移除即可
 - `icons/bootstrap/` —— 取自 [Bootstrap Icons](https://github.com/twbs/icons)
   (MIT, Copyright (c) 2019-2024 The Bootstrap Authors)
+- 其它品牌图形取自品牌方官方渠道(项目自己的仓库、官方素材页)、
+  [Simple Icons](https://simpleicons.org)(CC0)、或 [Wikimedia Commons](https://commons.wikimedia.org)
+  (公有领域模板 + 商标标记,见 `licenses/wikimedia-commons/`)
 
 每个图标在 `brands/<cat>-<concept>.md` 里有一份许可记录:著作权许可、商标权人、
 官方商标政策、使用限制、我们的结论,以及**没查到什么**。
