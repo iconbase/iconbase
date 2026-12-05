@@ -533,7 +533,7 @@
    ]
   },
   "好": {
-   "id": "common/v0:check",
+   "id": "common:check",
    "kind": "check",
    "alias": [
     "ok",

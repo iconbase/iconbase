@@ -93,14 +93,14 @@ compose.json      哪些图标适合被合成(上下 / 框内嵌图)—— 构�
 ## 版本化:自绘那批会迭代
 
 自绘的分类(除 `aws` `azure` `gcp` `brand` `bootstrap` 外的全部)画风还会变。
-一个概念可以有多个版本,**别名**指向当前推荐的那一版:
+一个概念可以有多个版本 —— 那是**评审时的产物**(v0 → v1 是每轮打分打出来的),
+**发布出去只有选中的那一版**,键名就是正式名:
 
 | | 键名 | 指向 |
 | --- | --- | --- |
-| 具体版本 | `infra/v0:gui` | 就是它自己 |
-| **别名** | `infra:gui` | 该分类**当前推荐的版本** |
+| **正式名** | `infra:gui` | 唯一的一版 —— 评审选中哪版就是哪版 |
 
-写 `infra:gui`,拿到的永远是"我们推荐的、最好看的那版";想钉死某一版就写全 `infra/v0:gui`。
+旧稿只在评审那边(`/rating`、`/travel`),不进发布的目录 —— 所以也不该有带版本的键。
 
 - 目录:`icons/infra/v0/gui.svg`、`icons/infra/v1/gui.svg`
 - 哪个版本算"推荐",写在 [`versions.json`](versions.json):
@@ -130,7 +130,7 @@ compose.json      哪些图标适合被合成(上下 / 框内嵌图)—— 构�
 | 分类索引 | `https://x-cmd.com/iconbase/index.json` |
 | 按 id 取 data URI(给程序用) | `https://x-cmd.com/iconbase/api/icons.json?ids=<cat>:<concept>,…` |
 
-键名带版本时路径也跟着走:`infra/v0:server` → `i/infra/v0/server.svg`。
+路径跟着键名走:`infra:server` → `i/infra/server.svg`。
 
 **直接用本仓的文件**也行 —— 每个 SVG 都是自包含的单行文件,复制进你的仓库就能用:
 
@@ -147,8 +147,8 @@ infra/v0:server	服务器	Server
 infra/v0:router	路由器	Router
 ```
 
-版本化分类写**具体版本**的键(`infra/v0:server`);别名(`infra:server`)由构建生成,
-写进 `catalog.tsv` 构建会报错并告诉你该写哪个键。
+`catalog.tsv` 里写的是**具体版本**的键(`infra/v0:server`)—— 那是源数据的形状 ✓;
+发布出去的键是正式名(`infra:server`)✓,由构建生成 ✓。
 
 `catalog.tsv` 是唯一事实源 —— 构建会校验它跟 `icons/` 里的文件一一对应:
 多一行、少一行、id 写错,直接报错。
