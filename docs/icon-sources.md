@@ -41,7 +41,7 @@
 | [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) | MIT | 实心 | ⬜ 合画风,量够(20k+);**候选** |
 | [Remix Icon](https://github.com/remix-design/remixicon) | 自有许可 v1.0 | 线稿/填色混 | ⬜ 许可不是标准 SPDX,得逐条读,先放着 |
 | [Boxicons](https://boxicons.com) / [Iconoir](https://github.com/iconoir-icons/iconoir) | MIT | 线稿 | ⬜ 线稿,量一般 |
-| [Devicon](https://github.com/devicons/devicon) | MIT | 品牌标识 | ⬜ 品牌多,商标风险高;要走 `brand:` 的许可记录流程,不能整库搬 |
+| [Devicon](https://github.com/devicons/devicon) | MIT | 品牌标识 | ⬜ 品牌多,商标风险高;不能整库搬 |
 | [Healthicons](https://github.com/resolvetosavelives/healthicons) | CC0(图标)/ MIT(站点) | 线稿 | ⬜ 图形干净(CC0)可以进,但医疗主题还没需求 |
 | [Twemoji](https://github.com/jdecked/twemoji) | MIT | 彩色表情 | ⬜ 色彩艳丽,跟本库画风差得远;想加"表情"分类再说 |
 | [Noto Emoji](https://github.com/googlefonts/noto-emoji) | OFL-1.1 | 彩色表情 | ⬜ 同上 |

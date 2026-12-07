@@ -74,14 +74,9 @@ some brands (Broadcom) even have a separate logo application process. None of th
 
 The list is whatever `si-manifest.json` says (it is updated on every sync).
 
-### How `brand:` and `si:` divide the work
+### The `si:` category
 
-- **`si:`** — provided by Simple Icons, in bulk. **We do not maintain it**, we only sync it.
-- **`brand:`** — marks that Simple Icons does not carry, but whose rights holder uploaded the
-  official artwork to a public-domain channel (right now three of them: chatgpt / grok / openai
-  — OpenAI and ChatGPT are one mark with two keys).
-
-The two do not overlap: a brand Simple Icons carries is not put in `brand:` as well.
+Provided by Simple Icons, in bulk. **We do not maintain it**, we only sync it.
 
 ## The rest of the third-party material
 
@@ -92,7 +87,6 @@ The two do not overlap: a brand Simple Icons carries is not put in `brand:` as w
 | `iconpark` | IconPark (ByteDance, whole set) | Apache-2.0 | `NOTICE.md` |
 | `twemoji` `fluent` `noto` | Twemoji / Microsoft Fluent / Google Noto | MIT / MIT / OFL-1.1 | `NOTICE.md` |
 | `programming` `firebase` `elastic` `digitalocean` | Simple Icons (picked out of it) | CC0-1.0 | same source as `si-manifest.json` |
-| `brand` | Wikimedia Commons (public-domain artwork uploaded by the rights holder) | PD-simple / PD-logo (the artwork); trademark rights are a separate matter | `NOTICE.md` |
 
 The few dozen third-party icons that do draw a brand (alipay / github / wechat in bootstrap, and
 the like) are other people's trademarks too: indicative reference only, no recolouring, no

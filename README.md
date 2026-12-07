@@ -77,7 +77,6 @@ compose.json      哪些图标适合被合成(上下 / 框内嵌图)—— 构�
 | `aliyun` | 阿里云官方矢量图标包(2022 橙) | 阿里云 | 厂商图标包(商标归阿里云) |
 | `oci` | Oracle OCI 官方架构图标包(V24.2) | Oracle 云 | 厂商图标包(商标归 Oracle) |
 | `ibm` | IBM Cloud 官方架构图标包(architecture-icons) | IBM 云 | 厂商图标包(商标归 IBM) |
-| `brand` | Wikimedia Commons(公有领域模板) | 其他品牌标识 | PD-simple / PD-logo(素材本身);商标权另论,各归其权利人 |
 | `si` | Simple Icons | 品牌标识(Simple Icons) | CC0-1.0(SI 包级);个别图标另有许可 |
 | `programming` | Simple Icons | 语言与框架 | CC0 |
 | `firebase` | Simple Icons | Firebase | CC0 |
@@ -90,10 +89,10 @@ compose.json      哪些图标适合被合成(上下 / 框内嵌图)—— 构�
 | `noto` | Noto Emoji | Emoji(Noto) | OFL-1.1 |
 <!-- /gen:cats -->
 
-例:`aws:ec2`、`infra:disk-array`、`db:locked`、`vis:bar`、`si:php`、`brand:kubernetes`。
+例:`aws:ec2`、`infra:disk-array`、`db:locked`、`vis:bar`、`si:php`。
 
-> 想要某个公司的标识,走 `si:`(Simple Icons 整库,三千多个)、`brand:`(SI 没有、
-> 素材在公有领域渠道的)或 `bootstrap:`(第三方库)。商标归各权利人,只作指示性引用。
+> 想要某个公司的标识,走 `si:`(Simple Icons 整库,三千多个)或 `bootstrap:`(第三方库)。
+> 商标归各权利人,只作指示性引用。
 
 分类的出处与许可是数据,记在 [`cats.json`](cats.json)。
 
@@ -162,7 +161,7 @@ infra/v0:router	路由器	Router
 
 ## 品牌图形:来源与许可 · Brand marks
 
-`si:` / `brand:` / `bootstrap:` 里是**别人的商标**。著作权那层(CC0 / MIT / 公有领域)
+`si:` / `bootstrap:` 里是**别人的商标**。著作权那层(CC0 / MIT / 公有领域)
 好办,商标那层才是雷区。
 
 **元信息从哪来** —— 来自来源自己,不由我们编:
@@ -206,8 +205,6 @@ docs/icon-sources.md           各分类素材从哪来
   [Azure](https://learn.microsoft.com/en-us/azure/architecture/icons/)、
   [Google Cloud](https://cloud.google.com/icons)),原样取 SVG;
   商标归各自权利人所有,不得改色改形。详见 `NOTICE.md`。
-- `brand:` 里有一部分取自 Wikimedia Commons(公有领域 + 商标标记),
-  见 `licenses/wikimedia-commons/`。
 
 ## 这个仓在生态里的位置 · Where this repository sits
 

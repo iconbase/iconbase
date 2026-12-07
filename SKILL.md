@@ -25,7 +25,7 @@ https://x-cmd.com/iconbase/i/<cat>/<concept>.svg
 
 **用**:README / 文档 / 幻灯片配图;架构图、流程图里的节点图标;需要**一致且许可干净**的图形;agent 要给一段文字配图。
 
-**不用**:需要照片级或插画级质感(这是 24×24 网格的功能性图标);要现成品牌的官方 Logo 素材(走 `brand:` 分类,商标归各家);纯粹为了装饰。
+**不用**:需要照片级或插画级质感(这是 24×24 网格的功能性图标);要现成品牌的官方 Logo 素材(走 `si:` 分类,商标归各家);纯粹为了装饰。
 
 ## 3. 工作流程
 
@@ -78,7 +78,6 @@ https://x-cmd.com/iconbase/i/<cat>/<concept>.svg
 | `aliyun` | 阿里云 | 厂商图标包(商标归阿里云) |
 | `oci` | Oracle 云 | 厂商图标包(商标归 Oracle) |
 | `ibm` | IBM 云 | 厂商图标包(商标归 IBM) |
-| `brand` | 其他品牌标识 | PD-simple / PD-logo(素材本身);商标权另论,各归其权利人 |
 | `si` | 品牌标识(Simple Icons) | CC0-1.0(SI 包级);个别图标另有许可 |
 | `programming` | 语言与框架 | CC0 |
 | `firebase` | Firebase | CC0 |
@@ -194,7 +193,7 @@ curl -L https://codeload.github.com/iconbase/iconbase/tar.gz/refs/heads/main | t
 
 - **自绘的**(`infra` `db` `sec` `vis` …)Apache-2.0,署名见 `NOTICE.md`。
 - **厂商标识**(`aws` `azure` `gcp` …)原样取自厂商官方包,**不得改色改形**;商标归各自权利人,只作指示性引用。
-- **想要某个公司的标识**走 `si:`(Simple Icons 整库,三千多个)/ `brand:`(SI 没有的)/ `bootstrap:`(第三方库)。
+- **想要某个公司的标识**走 `si:`(Simple Icons 整库,三千多个)/ `bootstrap:`(第三方库)。
 - **元信息来自来源本身**:分类级在 `cats.json`,逐图标的在 `si-manifest.json`(照 SI 原样的形状)。
 - 商标归各权利人,只作指示性引用 —— 不改色不改形、不暗示背书。
 

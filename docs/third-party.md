@@ -68,13 +68,9 @@ CC 与 GPL 都明确 mere aggregation 不传染,所以这些文件放在 Apache-
 
 名单以 `si-manifest.json` 的 `excluded` 为准(每次同步会更新)。
 
-### `brand:` 与 `si:` 的分工
+### `si:` 那一类
 
-- **`si:`** —— Simple Icons 提供的,批量。**我们不维护**,只同步。
-- **`brand:`** —— SI 没有、而权利人自己在公有领域渠道上传了官方画作的
-  (现在是 chatgpt / grok / openai 三个 —— OpenAI 与 ChatGPT 是同一枚标记,两个键)。
-
-两者不重复:SI 有的品牌不在 `brand:` 里再放一份。
+Simple Icons 提供的,批量。**我们不维护**,只同步。
 
 ## 其余第三方素材
 
@@ -85,7 +81,6 @@ CC 与 GPL 都明确 mere aggregation 不传染,所以这些文件放在 Apache-
 | `iconpark` | IconPark(字节跳动,整库) | Apache-2.0 | `NOTICE.md` |
 | `twemoji` `fluent` `noto` | Twemoji / Microsoft Fluent / Google Noto | MIT / MIT / OFL-1.1 | `NOTICE.md` |
 | `programming` `firebase` `elastic` `digitalocean` | Simple Icons(挑出来的) | CC0-1.0 | `si-manifest.json` 同源 |
-| `brand` | Wikimedia Commons(权利人自己上传的公有领域画作) | PD-simple / PD-logo(素材);商标权另论 | `NOTICE.md` |
 
 第三方素材里画了品牌的那几十个(bootstrap 里的 alipay / github / wechat 等)同样是别人的商标:
 只作指示性引用,不改色改形、不暗示背书。

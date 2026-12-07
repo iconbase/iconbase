@@ -379,18 +379,6 @@
     "note": "IBM Cloud 官方架构图标,原样 SVG",
     "noteEn": "Official IBM Cloud architecture icons, SVG as published"
   },
-  "brand": {
-    "title": "其他品牌标识",
-    "titleEn": "Other brand marks",
-    "source": "Wikimedia Commons(公有领域模板)",
-    "group": "品牌标识",
-    "groupEn": "Brand marks",
-    "license": "PD-simple / PD-logo(素材本身);商标权另论,各归其权利人",
-    "note": "SI 没有提供的品牌图形 —— 素材取自公有领域渠道;商标归各权利人,只作指示性引用",
-    "noteEn": "Brand marks Simple Icons does not carry — artwork from public-domain sources; trademarks belong to their owners, indicative use only",
-    "mono": true,
-    "needsRecord": true
-  },
   "si": {
     "title": "品牌标识(Simple Icons)",
     "titleEn": "Brand Marks (Simple Icons)",

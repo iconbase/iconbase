@@ -28,10 +28,6 @@ versioned category), `cats.json` (a new category), `star.tsv` (picking two per c
 Icons, three thousand-odd brand marks are all there, and it supplies both the source and the
 per-icon licence (`si-manifest.json`). `bootstrap:` is a third-party library imported whole.
 
-There is one case worth taking on its own: **Simple Icons does not carry it, and the rights
-holder uploaded the official artwork to a public-domain channel** (the three in `brand:` are
-exactly that — PD artwork on Wikimedia Commons).
-
 How that call was made — which official page was read, how the terms are worded, which brands
 have withdrawn their icon — is in
 [iconbase/mneme's story](https://github.com/iconbase/mneme/blob/main/story/legal/261117.icon-brand-licensing/README.md).

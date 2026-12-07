@@ -43,7 +43,7 @@ When we checked (2026-11) we read each one's LICENSE file in the official reposi
 | [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) | MIT | solid | ⬜ Fits the style, size is enough (20k+); **a candidate** |
 | [Remix Icon](https://github.com/remix-design/remixicon) | own licence v1.0 | line and fill mixed | ⬜ The licence is not a standard SPDX one and has to be read line by line — **not taken**: §3.2 forbids using the icons to build a competing icon library |
 | [Boxicons](https://boxicons.com) / [Iconoir](https://github.com/iconoir-icons/iconoir) | MIT | line | ⬜ Line art, moderate size |
-| [Devicon](https://github.com/devicons/devicon) | MIT | brand marks | ⬜ Mostly brands, high trademark risk; has to go through the per-brand licence record, cannot be imported whole |
+| [Devicon](https://github.com/devicons/devicon) | MIT | brand marks | ⬜ Mostly brands, high trademark risk; cannot be imported whole |
 | [Healthicons](https://github.com/resolvetosavelives/healthicons) | CC0 (icons) / MIT (site) | filled | ⬜ The artwork is clean (CC0) and could go in, but there is no demand for the medical subject yet |
 | [Twemoji](https://github.com/jdecked/twemoji) | MIT | colour emoji | ⬜ Very bright, far from our style; revisit if an emoji category is wanted |
 | [Noto Emoji](https://github.com/googlefonts/noto-emoji) | OFL-1.1 | colour emoji | ⬜ Same |

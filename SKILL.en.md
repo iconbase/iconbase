@@ -33,7 +33,7 @@ flowcharts; anywhere a **consistent and cleanly licensed** shape is needed; when
 an image next to some text.
 
 **Do not use it**: when you need photographic or illustrative quality (these are functional icons
-on a 24×24 grid); when you want a brand's official logo asset (that is the `brand:` category, and
+on a 24×24 grid); when you want a brand's official logo asset (that is the `si:` category, and
 the trademarks belong to their owners); purely for decoration.
 
 ## 3. The workflow
@@ -96,7 +96,6 @@ the trademarks belong to their owners); purely for decoration.
 | `aliyun` | Alibaba Cloud | 厂商图标包(商标归阿里云) |
 | `oci` | Oracle Cloud | 厂商图标包(商标归 Oracle) |
 | `ibm` | IBM Cloud | 厂商图标包(商标归 IBM) |
-| `brand` | Other brand marks | PD-simple / PD-logo(素材本身);商标权另论,各归其权利人 |
 | `si` | Brand Marks (Simple Icons) | CC0-1.0(SI 包级);个别图标另有许可 |
 | `programming` | Languages & Frameworks | CC0 |
 | `firebase` | Firebase | CC0 |
@@ -228,7 +227,7 @@ published catalogue — so there should be no keys with a version in them.
   **as published**, with no recolouring and no reshaping; the trademark stays with the rights
   holder and is used indicatively only.
 - **A company's mark** goes through `si:` (the whole of Simple Icons, three thousand-odd) /
-  `brand:` (the ones Simple Icons does not carry) / `bootstrap:` (third-party libraries).
+  `bootstrap:` (third-party libraries).
 - **The metadata comes from the source itself**: per category in `cats.json`, per icon in
   `si-manifest.json` (the shape Simple Icons gave).
 - Trademarks stay with their rights holders and are used indicatively — no recolouring, no

@@ -103,32 +103,26 @@ Simple Icons 的图形是 CC0 ✓(著作权干净),但**商标还是各家的** 
 
 **只收 SVG**:构建时发现非 SVG 的图标文件直接报错(其它格式不接受)。
 
-## 品牌图形(icons/bootstrap/ 与服务仓的私有目录)
+## 品牌图形(icons/bootstrap/)
 
 这些图标是**第三方品牌的图形**:
 
-- `brand` 那一类(OpenAI / ChatGPT / Grok)—— 源数据放在**服务仓的私有目录**
-  (`iconbase/service` 的 `private-icons/`):图形是商标图形,公开仓里不放它们,
-  但站点照常提供 —— 记录留在这儿,下架时从那个目录移除即可
 - `icons/bootstrap/` —— 取自 [Bootstrap Icons](https://github.com/twbs/icons)
   (MIT, Copyright (c) 2019-2024 The Bootstrap Authors)
 - 其它品牌图形取自品牌方官方渠道(项目自己的仓库、官方素材页)、
-  [Simple Icons](https://simpleicons.org)(CC0)、或 [Wikimedia Commons](https://commons.wikimedia.org)
-  (公有领域模板 + 商标标记,见 `licenses/wikimedia-commons/`)
-
-每个图标在 `brands/<cat>-<concept>.md` 里有一份许可记录:著作权许可、商标权人、
-官方商标政策、使用限制、我们的结论,以及**没查到什么**。
-
-记录的结论分三档:`ok`(可收录)、`caution`(收录但限指示性引用)、`withheld`(不发布)。
+  [Simple Icons](https://simpleicons.org)(CC0)
 
 这些图形的商标权归各自权利人所有;上面那份著作权许可只覆盖素材本身的著作权,
-不构成商标授权。使用限制逐条见各自的记录文件。
+不构成商标授权。我们只作**指示性引用**:不改色不改形、不暗示背书、
+不与自有品牌并列成 lockup。
+
+逐图标的许可结论在 `si-manifest.json` 里(照来源自己给的字段存:著作权许可、
+来源 URL、官方品牌规范链接);分类级的出处与许可在 `cats.json`。
 
 `icons/github/` 的每个图标右上角有一枚 GitHub 官方 mark(黑猫),作次要位置,
 表示"这是 GitHub 的概念"。GitHub 商标政策(https://github.com/logos)明确允许
 这种"表示集成"的用法(Show integration / Secondary placement),且要求不得改色改形 ——
-所以那枚 mark 原样输出黑色,其余部分是本仓自绘。依据见
-`brands/bootstrap-github.md`。
+所以那枚 mark 原样输出黑色,其余部分是本仓自绘。
 
 图形取自 [Bootstrap Icons](https://github.com/twbs/icons) 里的 `github`
 (MIT),跟 `icons/bootstrap/github` 是同一份。

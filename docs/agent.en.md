@@ -149,6 +149,95 @@ Details: [icons that are not included, and how to compose instead](https://githu
 
 ```
 
+| Field | What it is |
+| --- | --- |
+| `id` | the key — `<cat>:<concept>` |
+| `descEn` | the English name |
+| `shard` | which sprite file holds it (a sprite is a file of `<symbol>`s, at most 80) |
+| `viewBox` | its canvas |
+
+**To list by category**, read `index.json` — 49 categories, with counts and the shards each one
+uses — and filter `search-index.json` on the `id` prefix (`infra:`, `db:`, `si:` …).
+
+**To list with Chinese names**, join against `names.zh.json` (id → 名字). Join against
+`concepts.json` to get the aliases and the cross-vendor concept groups.
+
+---
+
+## 2 · Downloading
+
+```sh
+# one icon — the path follows the key
+curl -O https://x-cmd.com/iconbase/i/infra/server.svg
+
+# up to 300 at a time, as data URIs you can inline directly
+curl 'https://x-cmd.com/iconbase/api/icons.json?ids=infra:server,db:locked'
+
+# the whole library, as source — the public data repository
+curl -L https://codeload.github.com/iconbase/iconbase/tar.gz/refs/heads/main | tar xz
+```
+
+- The path follows the key: `infra:server` → `i/infra/server.svg`.
+- To embed an icon in SVG, HTML, slides or a document, use the data URI endpoint (`ids=`, comma
+  separated, up to 300 per request).
+- **To pull everything programmatically**: read `search-index.json` for the keys, then fetch
+  `api/icons.json` in batches of 300 — or the files under `i/` one by one if you want the SVG
+  source rather than data URIs.
+- The command line does the same thing: `iconbase get <key> --out file.svg`, `iconbase icons --ids a,b`.
+
+---
+
+## 3 · Composing
+
+The library has no exact match for a lot of things — brand marks in particular are other
+people's trademarks, and some of them are not redistributed at all. **That does not mean the
+meaning cannot be expressed.** Composition is exactly what it is for.
+
+| To express | How |
+| --- | --- |
+| A count or a state | `/draw/badge?icon=<key>&rl=<text>` — a small badge on the lower right |
+| A badge that is itself an icon | `rl=@<key>` — the shape is its own background, no ring |
+| Text beside a shape | `/draw/icon-text?icon=<key>&text=<text>` |
+| Something inside a shape | `/draw/in?icon=<framed key>&in=<key>` (or `text=`) |
+| Two shapes as one | `/draw/stack?icons=<key1>,<key2>&layout=h` (side by side) or `layout=v` (stacked) |
+
+Badge positions: `rl=` lower right, `ll=` lower left, `ru=` upper right, `lu=` upper left — and `c=`, dead centre rather than in a corner.
+
+Tuning: `scale=` size · `ink=` ink colour (line icons take their colour from `currentColor`) · `d=` the distance between two shapes' centres in `stack` (1 = touching, 0.5 = half overlapped) · `px=` output size in pixels.
+
+The same URL always produces the same picture, so a composed URL can be committed, shared or cached.
+A composed icon can be composed again — `icon=infra:disk-array?rl=x2` works as the base of another composition.
+
+Gallery with copyable recipes: https://x-cmd.com/iconbase/docs/compose — the editor: https://x-cmd.com/iconbase/editor
+
+---
+
+## The same thing has different names — concepts are normalised
+
+Vendors name the same thing differently, and the catalogue keeps each vendor's own name. `concepts.json` normalises that:
+
+> 云主机 = 虚拟机 = virtual machine — one concept, several icons: `aws:ec2`, `azure:vm`, `aliyun:ecs`, `gcp:gce`.
+
+It also carries:
+
+- **aliases** — other words for the same thing. `usa` finds the United States flag; `pad` finds the tablet; `虚拟机` finds every vendor's virtual machine.
+- **modifiers** — words that modify another icon rather than name one: country names, `1st`, `好`. They belong on a badge, never as the subject of a search.
+
+---
+
+## Rules that matter
+
+- **Self-drawn icons** (infra, db, ai, k8s, sec, vis, travel, …) are Apache-2.0 — use them freely, keep the NOTICE.
+- **Cloud vendor marks** (aws, azure, gcp, aliyun, oci) are the vendors' own artwork — use them as they are. Do not recolour, reshape or stretch them.
+- **Brand marks** (si) carry the terms of whoever owns the mark. Check the licence conclusion on the icon's page before using one; `caution` means indicative reference only.
+- **Do not redraw a brand mark** to get around its terms — compose the meaning instead: a generic shape plus a text label.
+
+The category decides how the licence is counted. Don't mix them.
+
+Details: [icons that are not included, and how to compose instead](https://github.com/iconbase/iconbase/blob/main/docs/not-included.md) · [terms and current state](https://github.com/iconbase/iconbase/blob/main/docs/goal.md) · [the skill, in full](https://github.com/iconbase/iconbase/blob/main/SKILL.md) · [contributing](https://github.com/iconbase/iconbase/blob/main/CONTRIBUTING.md)
+
+```
+
 ## Keys
 
 `<cat>:<concept>` is the official name of that concept in that category — one key, one icon:
