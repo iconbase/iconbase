@@ -1,5 +1,7 @@
 # 贡献指南
 
+> **In English** — the English version is [`CONTRIBUTING.en.md`](CONTRIBUTING.en.md).
+
 图标数据仓。加一个图标,动三处就够 —— 细则(字段、判据、命令)在
 [SKILL.md](SKILL.md) 的「如何索引」「如何分析」两节。
 

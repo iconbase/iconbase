@@ -6,9 +6,9 @@
 
 | What | Where |
 | --- | --- |
+| **Every icon in the library, one entry each** | `https://x-cmd.com/iconbase/search-index.json` |
 | One icon, as SVG | `https://x-cmd.com/iconbase/i/<cat>/<concept>.svg` |
-| Several at once, as data URIs | `https://x-cmd.com/iconbase/api/icons.json?ids=<id1>,<id2>` |
-| The whole catalogue (keys, English names, shard of each) | `https://x-cmd.com/iconbase/search-index.json` |
+| Several at once, as data URIs (up to 300) | `https://x-cmd.com/iconbase/api/icons.json?ids=<id1>,<id2>` |
 | Chinese names | `https://x-cmd.com/iconbase/names.zh.json` |
 | Concepts, aliases, modifier words | `https://x-cmd.com/iconbase/concepts.json` |
 | Category index (what is in each package) | `https://x-cmd.com/iconbase/index.json` |
@@ -24,34 +24,61 @@ history and live only in the review area, not in the published catalogue.
 
 Read keys from `search-index.json`. Don't guess them: there are 18,664 of them, and a wrong key is a 404.
 
-## Fetching
+---
+
+## 1 · Listing every icon
+
+`search-index.json` is the complete list — one entry per icon, 18,664 of them, nothing missing:
+
+```json
+{ "build": "…", "icons": [
+  { "id": "infra:server", "descEn": "Server", "shard": "sprite.infra.0.svg", "viewBox": "0 0 24 24" }
+] }
+```
+
+| Field | What it is |
+| --- | --- |
+| `id` | the key — `<cat>:<concept>` |
+| `descEn` | the English name |
+| `shard` | which sprite file holds it (a sprite is a file of `<symbol>`s, at most 80) |
+| `viewBox` | its canvas |
+
+**To list by category**, read `index.json` — 49 categories, with counts and the shards each one
+uses — and filter `search-index.json` on the `id` prefix (`infra:`, `db:`, `si:` …).
+
+**To list with Chinese names**, join against `names.zh.json` (id → 名字). Join against
+`concepts.json` to get the aliases and the cross-vendor concept groups.
+
+---
+
+## 2 · Downloading
 
 ```sh
-# one icon
+# one icon — the path follows the key
 curl -O https://x-cmd.com/iconbase/i/infra/server.svg
 
-# several at once — { "id": "data:image/svg+xml;base64,…" }
+# up to 300 at a time, as data URIs you can inline directly
 curl 'https://x-cmd.com/iconbase/api/icons.json?ids=infra:server,db:locked'
+
+# the whole library, as source — the public data repository
+curl -L https://codeload.github.com/iconbase/iconbase/tar.gz/refs/heads/main | tar xz
 ```
 
 - The path follows the key: `infra:server` → `i/infra/server.svg`.
-- To embed an icon in SVG, HTML, slides or a document, use the data URI endpoint (`ids=`, comma separated).
-- The catalogue is split into shards of at most 80 icons. `index.json` says which shards each package has; `search-index.json` gives the shard of every icon.
+- To embed an icon in SVG, HTML, slides or a document, use the data URI endpoint (`ids=`, comma
+  separated, up to 300 per request).
+- **To pull everything programmatically**: read `search-index.json` for the keys, then fetch
+  `api/icons.json` in batches of 300 — or the files under `i/` one by one if you want the SVG
+  source rather than data URIs.
+- The command line does the same thing: `iconbase get <key> --out file.svg`, `iconbase icons --ids a,b`.
 
-## The same thing has different names — concepts are normalised
+---
 
-Vendors name the same thing differently, and the catalogue keeps each vendor's own name. `concepts.json` normalises that:
+## 3 · Composing
 
-> 云主机 = 虚拟机 = virtual machine — one concept, several icons: `aws:ec2`, `azure:vm`, `aliyun:ecs`, `gcp:gce`.
-
-It also carries:
-
-- **aliases** — other words for the same thing. `usa` finds the United States flag; `pad` finds the tablet; `虚拟机` finds every vendor's virtual machine.
-- **modifiers** — words that modify another icon rather than name one: country names, `1st`, `好`. They belong on a badge, never as the subject of a search.
-
-## When the library has no exact match — compose
-
-Brand marks are other people's trademarks, and some of them are not redistributed at all. That does not mean the meaning cannot be expressed — composition is exactly what it is for.
+The library has no exact match for a lot of things — brand marks in particular are other
+people's trademarks, and some of them are not redistributed at all. **That does not mean the
+meaning cannot be expressed.** Composition is exactly what it is for.
 
 | To express | How |
 | --- | --- |
@@ -66,8 +93,24 @@ Badge positions: `rl=` lower right, `ll=` lower left, `ru=` upper right, `lu=` u
 Tuning: `scale=` size · `ink=` ink colour (line icons take their colour from `currentColor`) · `d=` the distance between two shapes' centres in `stack` (1 = touching, 0.5 = half overlapped) · `px=` output size in pixels.
 
 The same URL always produces the same picture, so a composed URL can be committed, shared or cached.
+A composed icon can be composed again — `icon=infra:disk-array?rl=x2` works as the base of another composition.
 
 Gallery with copyable recipes: https://x-cmd.com/iconbase/docs/compose — the editor: https://x-cmd.com/iconbase/editor
+
+---
+
+## The same thing has different names — concepts are normalised
+
+Vendors name the same thing differently, and the catalogue keeps each vendor's own name. `concepts.json` normalises that:
+
+> 云主机 = 虚拟机 = virtual machine — one concept, several icons: `aws:ec2`, `azure:vm`, `aliyun:ecs`, `gcp:gce`.
+
+It also carries:
+
+- **aliases** — other words for the same thing. `usa` finds the United States flag; `pad` finds the tablet; `虚拟机` finds every vendor's virtual machine.
+- **modifiers** — words that modify another icon rather than name one: country names, `1st`, `好`. They belong on a badge, never as the subject of a search.
+
+---
 
 ## Rules that matter
 

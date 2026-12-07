@@ -1,6 +1,6 @@
 # 让你的 agent 检索 iconbase
 
-iconbase 是给**人和 agent**用的图标库:18798 枚图标、49 个分类,键名读出来就是画面。
+iconbase 是给**人和 agent**用的图标库:18795 枚图标、48 个分类,键名读出来就是画面。
 这一篇是给 agent 的入口。
 
 ## 一句 prompt
@@ -20,15 +20,15 @@ iconbase 是给**人和 agent**用的图标库:18798 枚图标、49 个分类,�
 ```
 # iconbase
 
-> An icon database for architecture diagrams — for people and for agents. 18,798 icons across 49 categories, keyed so that the key reads like the picture. Every icon knows where it came from and under what terms it may be used.
+> An icon database for architecture diagrams — for people and for agents. 18,664 icons across 49 categories, keyed so that the key reads like the picture. Every icon knows where it came from and under what terms it may be used.
 
 ## What you can get
 
 | What | Where |
 | --- | --- |
+| **Every icon in the library, one entry each** | `https://x-cmd.com/iconbase/search-index.json` |
 | One icon, as SVG | `https://x-cmd.com/iconbase/i/<cat>/<concept>.svg` |
-| Several at once, as data URIs | `https://x-cmd.com/iconbase/api/icons.json?ids=<id1>,<id2>` |
-| The whole catalogue (keys, English names, shard of each) | `https://x-cmd.com/iconbase/search-index.json` |
+| Several at once, as data URIs (up to 300) | `https://x-cmd.com/iconbase/api/icons.json?ids=<id1>,<id2>` |
 | Chinese names | `https://x-cmd.com/iconbase/names.zh.json` |
 | Concepts, aliases, modifier words | `https://x-cmd.com/iconbase/concepts.json` |
 | Category index (what is in each package) | `https://x-cmd.com/iconbase/index.json` |
@@ -38,20 +38,111 @@ iconbase 是给**人和 agent**用的图标库:18798 枚图标、49 个分类,�
 
 ## Keys
 
-`<cat>:<concept>` is the official name of that concept in that category — one key, one icon:
-the version that was picked in review. Versions (`v0`, `v1`, …) are review history; they live in
-the review area, not in the published catalogue.
+`<cat>:<concept>` is the key — the official name of that concept in that category. There is exactly
+one icon per key: the version that was picked in review. Versions (`v0`, `v1`, …) are review
+history and live only in the review area, not in the published catalogue.
 
-Read keys from `search-index.json`. Don't guess them: there are 18,798 of them, and a wrong key is a 404.
+Read keys from `search-index.json`. Don't guess them: there are 18,664 of them, and a wrong key is a 404.
 
-## Fetching
+---
+
+## 1 · Listing every icon
+
+`search-index.json` is the complete list — one entry per icon, 18,664 of them, nothing missing:
+
+```json
+{ "build": "…", "icons": [
+  { "id": "infra:server", "descEn": "Server", "shard": "sprite.infra.0.svg", "viewBox": "0 0 24 24" }
+] }
+```
+
+| Field | What it is |
+| --- | --- |
+| `id` | the key — `<cat>:<concept>` |
+| `descEn` | the English name |
+| `shard` | which sprite file holds it (a sprite is a file of `<symbol>`s, at most 80) |
+| `viewBox` | its canvas |
+
+**To list by category**, read `index.json` — 49 categories, with counts and the shards each one
+uses — and filter `search-index.json` on the `id` prefix (`infra:`, `db:`, `si:` …).
+
+**To list with Chinese names**, join against `names.zh.json` (id → 名字). Join against
+`concepts.json` to get the aliases and the cross-vendor concept groups.
+
+---
+
+## 2 · Downloading
 
 ```sh
-# one icon
-curl -O https://x-cmd.com/iconbase/i/infra/v0/server.svg
+# one icon — the path follows the key
+curl -O https://x-cmd.com/iconbase/i/infra/server.svg
 
-# several at once — { "id": "data:image/svg+xml;base64,…" }
+# up to 300 at a time, as data URIs you can inline directly
 curl 'https://x-cmd.com/iconbase/api/icons.json?ids=infra:server,db:locked'
+
+# the whole library, as source — the public data repository
+curl -L https://codeload.github.com/iconbase/iconbase/tar.gz/refs/heads/main | tar xz
+```
+
+- The path follows the key: `infra:server` → `i/infra/server.svg`.
+- To embed an icon in SVG, HTML, slides or a document, use the data URI endpoint (`ids=`, comma
+  separated, up to 300 per request).
+- **To pull everything programmatically**: read `search-index.json` for the keys, then fetch
+  `api/icons.json` in batches of 300 — or the files under `i/` one by one if you want the SVG
+  source rather than data URIs.
+- The command line does the same thing: `iconbase get <key> --out file.svg`, `iconbase icons --ids a,b`.
+
+---
+
+## 3 · Composing
+
+The library has no exact match for a lot of things — brand marks in particular are other
+people's trademarks, and some of them are not redistributed at all. **That does not mean the
+meaning cannot be expressed.** Composition is exactly what it is for.
+
+| To express | How |
+| --- | --- |
+| A count or a state | `/draw/badge?icon=<key>&rl=<text>` — a small badge on the lower right |
+| A badge that is itself an icon | `rl=@<key>` — the shape is its own background, no ring |
+| Text beside a shape | `/draw/icon-text?icon=<key>&text=<text>` |
+| Something inside a shape | `/draw/in?icon=<framed key>&in=<key>` (or `text=`) |
+| Two shapes as one | `/draw/stack?icons=<key1>,<key2>&layout=h` (side by side) or `layout=v` (stacked) |
+
+Badge positions: `rl=` lower right, `ll=` lower left, `ru=` upper right, `lu=` upper left — and `c=`, dead centre rather than in a corner.
+
+Tuning: `scale=` size · `ink=` ink colour (line icons take their colour from `currentColor`) · `d=` the distance between two shapes' centres in `stack` (1 = touching, 0.5 = half overlapped) · `px=` output size in pixels.
+
+The same URL always produces the same picture, so a composed URL can be committed, shared or cached.
+A composed icon can be composed again — `icon=infra:disk-array?rl=x2` works as the base of another composition.
+
+Gallery with copyable recipes: https://x-cmd.com/iconbase/docs/compose — the editor: https://x-cmd.com/iconbase/editor
+
+---
+
+## The same thing has different names — concepts are normalised
+
+Vendors name the same thing differently, and the catalogue keeps each vendor's own name. `concepts.json` normalises that:
+
+> 云主机 = 虚拟机 = virtual machine — one concept, several icons: `aws:ec2`, `azure:vm`, `aliyun:ecs`, `gcp:gce`.
+
+It also carries:
+
+- **aliases** — other words for the same thing. `usa` finds the United States flag; `pad` finds the tablet; `虚拟机` finds every vendor's virtual machine.
+- **modifiers** — words that modify another icon rather than name one: country names, `1st`, `好`. They belong on a badge, never as the subject of a search.
+
+---
+
+## Rules that matter
+
+- **Self-drawn icons** (infra, db, ai, k8s, sec, vis, travel, …) are Apache-2.0 — use them freely, keep the NOTICE.
+- **Cloud vendor marks** (aws, azure, gcp, aliyun, oci) are the vendors' own artwork — use them as they are. Do not recolour, reshape or stretch them.
+- **Brand marks** (si) carry the terms of whoever owns the mark. Check the licence conclusion on the icon's page before using one; `caution` means indicative reference only.
+- **Do not redraw a brand mark** to get around its terms — compose the meaning instead: a generic shape plus a text label.
+
+The category decides how the licence is counted. Don't mix them.
+
+Details: [icons that are not included, and how to compose instead](https://github.com/iconbase/iconbase/blob/main/docs/not-included.md) · [terms and current state](https://github.com/iconbase/iconbase/blob/main/docs/goal.md) · [the skill, in full](https://github.com/iconbase/iconbase/blob/main/SKILL.md) · [contributing](https://github.com/iconbase/iconbase/blob/main/CONTRIBUTING.md)
+
 ```
 
 - The path follows the key: `infra:server` → `i/infra/server.svg`.
@@ -186,7 +277,7 @@ https://x-cmd.com/iconbase/i/<cat>/<concept>.svg
 | `aliyun` | 阿里云 | 厂商图标包(商标归阿里云) |
 | `oci` | Oracle 云 | 厂商图标包(商标归 Oracle) |
 | `ibm` | IBM 云 | 厂商图标包(商标归 IBM) |
-| `brand` | 品牌标识 | PD-simple / PD-logo(素材本身);商标权另论,各归其权利人 |
+| `brand` | 其他品牌标识 | PD-simple / PD-logo(素材本身);商标权另论,各归其权利人 |
 | `si` | 品牌标识(Simple Icons) | CC0-1.0(SI 包级);个别图标另有许可 |
 | `programming` | 语言与框架 | CC0 |
 | `firebase` | Firebase | CC0 |
@@ -203,20 +294,55 @@ https://x-cmd.com/iconbase/i/<cat>/<concept>.svg
 
 ## 5. 怎么取
 
+### 5.1 列举全部收录的图标
+
+**`search-index.json` 就是全表** —— 一枚一条,18,664 条,一个不少:
+
+```
+https://x-cmd.com/iconbase/search-index.json
+```
+
+```json
+{ "build": "…", "icons": [
+  { "id": "infra:server", "descEn": "Server", "shard": "sprite.infra.0.svg", "viewBox": "0 0 24 24" }
+] }
+```
+
+| 字段 | 是什么 |
+| --- | --- |
+| `id` | 键名 —— `<cat>:<concept>` |
+| `descEn` | 英文名 |
+| `shard` | 它在哪一片 sprite 里(一片最多 80 个符号) |
+| `viewBox` | 画布 |
+
+- **按分类列**:`index.json` 有 49 个分类(每类多少枚、占了哪几片),拿 `search-index.json` 按 `id` 前缀筛。
+- **要中文名**:接 `names.zh.json`(id → 名字);要别名与跨厂商归一,接 `concepts.json`。
+- **键名别猜** —— 一共 18,664 个,猜错就是 404。
+
+### 5.2 下载
+
 ```sh
 # 单个图标文件
-curl -O https://x-cmd.com/iconbase/i/infra/v0/server.svg
+curl -O https://x-cmd.com/iconbase/i/infra/server.svg
 
-# 一次拿多个,返回 { id: "data:image/svg+xml;base64,…" }
+# 一次拿多个(最多 300 个),返回 { id: "data:image/svg+xml;base64,…" }
 curl 'https://x-cmd.com/iconbase/api/icons.json?ids=infra:server,db:locked'
+
+# 整个库当源码拿 —— 公开的数据仓
+curl -L https://codeload.github.com/iconbase/iconbase/tar.gz/refs/heads/main | tar xz
 ```
 
 - 路径跟着键名走:`infra:server` → `i/infra/server.svg`。
-- 想把图标内嵌进 SVG、PPT 或 HTML,用 data URI 接口(`ids=` 逗号分隔)。
+- 想把图标内嵌进 SVG、PPT 或 HTML,用 data URI 接口(`ids=` 逗号分隔,一次最多 300 个)。
+- **要把全库拉下来**:读 `search-index.json` 拿键名,再按 300 一批打 `api/icons.json`;要 SVG 源码就逐个取 `i/` 下的文件。
+- 命令行(`iconbase`):`search <词>`、`get <键名> --out 文件`、`compose <方式> --icon X --rl Y`、`icons --ids a,b`。
 - 想看一枚图标的完整信息(名字、许可、出处、相关图标),打开 `https://x-cmd.com/iconbase/icon/<键名>` —— 那是服务端渲染的,agent 也能直接读。
-- 命令行(`iconbase`):`search <词>`、`get <键名>`、`compose <方式> --icon X --rl Y`、`icons --ids a,b`。
 
-**要合成**(角标、图内嵌图、图文并排)用 draw 的象形合成接口 —— `https://x-cmd.com/iconbase/draw/badge?icon=infra:disk&text=x2` 之类;合成的 id 本身也可以再当图标用。象形合成引擎的完整用法见 x-cmd/draw 的 skill。
+### 5.3 合成
+
+**要合成**(角标、图内嵌图、图文并排)用 draw 的象形合成接口 —— `https://x-cmd.com/iconbase/draw/badge?icon=infra:disk&text=x2` 之类;
+合成的 id 本身也可以再当图标用(`icon=infra:disk-array?rl=x2` 能当底图再合成)。
+象形合成引擎的完整用法见 x-cmd/draw 的 skill。
 
 ### 搜不到商标时 —— 用象形合成表达
 
@@ -254,15 +380,14 @@ curl 'https://x-cmd.com/iconbase/api/icons.json?ids=infra:server,db:locked'
 `1` = 挨着(默认),`0.5` = 压住一半(「谁挡着谁」那种关系),`2` = 中间隔开一个。
 画布按图形的并集算 —— 间距变了,画布跟着变。
 
-## 6. 键与版本
+## 6. 版本与别名
 
 | | 键名 | 拿到什么 |
 | --- | --- | --- |
-| 正式名 | `infra:server` | **唯一的一版** —— 评审选中哪版就是哪版 |
+| 别名 | `infra:server` | 该分类**当前推荐**的版本 |
+| 具体版本 | `infra:server` | 钉死那一版 |
 
-版本是**评审时的产物**(v0 → v1 是每轮打分打出来的),记在 `versions.json`;
-**发布出去只有选中的那一版**,键名就是正式名。旧稿只在评审那边(`/rating`、`/travel`),
-不进发布的目录 —— 所以也不该有带版本的键。
+推荐版是**人的决定**,记在 `versions.json`;不是自动取最高版本。新画一版进来,老版仍在,别名先不动。
 
 ## 7. 许可边界
 
@@ -317,7 +442,7 @@ curl 'https://x-cmd.com/iconbase/api/icons.json?ids=infra:server,db:locked'
 ## agent 实际怎么用
 
 1. **先查后取** —— `search-index.json` 是全库瘦索引(键 + 名称 + 归属的片)。
-   别凭记忆猜键名:18798 枚,别名还指向推荐版。
+   别凭记忆猜键名:18795 枚,别名还指向推荐版。
 2. **取字节** —— `api/icons.json?ids=<id1>,<id2>` 一次拿多个,返回 data URI,
    直接内联进 SVG / HTML / Markdown。
 3. **语义不准就用合成** —— 库里没有精确对应的,别硬凑一枚。用主体图形 + 文字标签:

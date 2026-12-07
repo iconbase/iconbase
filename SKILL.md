@@ -5,6 +5,8 @@ description: Fetch and use icons from the iconbase icon library — infrastructu
 
 # 用 iconbase 取图标
 
+> **In English** — the English skill is [`SKILL.en.md`](SKILL.en.md).
+
 ```
 https://x-cmd.com/iconbase/i/<cat>/<concept>.svg
 ```
@@ -76,7 +78,7 @@ https://x-cmd.com/iconbase/i/<cat>/<concept>.svg
 | `aliyun` | 阿里云 | 厂商图标包(商标归阿里云) |
 | `oci` | Oracle 云 | 厂商图标包(商标归 Oracle) |
 | `ibm` | IBM 云 | 厂商图标包(商标归 IBM) |
-| `brand` | 品牌标识 | PD-simple / PD-logo(素材本身);商标权另论,各归其权利人 |
+| `brand` | 其他品牌标识 | PD-simple / PD-logo(素材本身);商标权另论,各归其权利人 |
 | `si` | 品牌标识(Simple Icons) | CC0-1.0(SI 包级);个别图标另有许可 |
 | `programming` | 语言与框架 | CC0 |
 | `firebase` | Firebase | CC0 |
@@ -93,20 +95,55 @@ https://x-cmd.com/iconbase/i/<cat>/<concept>.svg
 
 ## 5. 怎么取
 
+### 5.1 列举全部收录的图标
+
+**`search-index.json` 就是全表** —— 一枚一条,18,664 条,一个不少:
+
+```
+https://x-cmd.com/iconbase/search-index.json
+```
+
+```json
+{ "build": "…", "icons": [
+  { "id": "infra:server", "descEn": "Server", "shard": "sprite.infra.0.svg", "viewBox": "0 0 24 24" }
+] }
+```
+
+| 字段 | 是什么 |
+| --- | --- |
+| `id` | 键名 —— `<cat>:<concept>` |
+| `descEn` | 英文名 |
+| `shard` | 它在哪一片 sprite 里(一片最多 80 个符号) |
+| `viewBox` | 画布 |
+
+- **按分类列**:`index.json` 有 49 个分类(每类多少枚、占了哪几片),拿 `search-index.json` 按 `id` 前缀筛。
+- **要中文名**:接 `names.zh.json`(id → 名字);要别名与跨厂商归一,接 `concepts.json`。
+- **键名别猜** —— 一共 18,664 个,猜错就是 404。
+
+### 5.2 下载
+
 ```sh
 # 单个图标文件
 curl -O https://x-cmd.com/iconbase/i/infra/server.svg
 
-# 一次拿多个,返回 { id: "data:image/svg+xml;base64,…" }
+# 一次拿多个(最多 300 个),返回 { id: "data:image/svg+xml;base64,…" }
 curl 'https://x-cmd.com/iconbase/api/icons.json?ids=infra:server,db:locked'
+
+# 整个库当源码拿 —— 公开的数据仓
+curl -L https://codeload.github.com/iconbase/iconbase/tar.gz/refs/heads/main | tar xz
 ```
 
 - 路径跟着键名走:`infra:server` → `i/infra/server.svg`。
-- 想把图标内嵌进 SVG、PPT 或 HTML,用 data URI 接口(`ids=` 逗号分隔)。
+- 想把图标内嵌进 SVG、PPT 或 HTML,用 data URI 接口(`ids=` 逗号分隔,一次最多 300 个)。
+- **要把全库拉下来**:读 `search-index.json` 拿键名,再按 300 一批打 `api/icons.json`;要 SVG 源码就逐个取 `i/` 下的文件。
+- 命令行(`iconbase`):`search <词>`、`get <键名> --out 文件`、`compose <方式> --icon X --rl Y`、`icons --ids a,b`。
 - 想看一枚图标的完整信息(名字、许可、出处、相关图标),打开 `https://x-cmd.com/iconbase/icon/<键名>` —— 那是服务端渲染的,agent 也能直接读。
-- 命令行(`iconbase`):`search <词>`、`get <键名>`、`compose <方式> --icon X --rl Y`、`icons --ids a,b`。
 
-**要合成**(角标、图内嵌图、图文并排)用 draw 的象形合成接口 —— `https://x-cmd.com/iconbase/draw/badge?icon=infra:disk&text=x2` 之类;合成的 id 本身也可以再当图标用。象形合成引擎的完整用法见 x-cmd/draw 的 skill。
+### 5.3 合成
+
+**要合成**(角标、图内嵌图、图文并排)用 draw 的象形合成接口 —— `https://x-cmd.com/iconbase/draw/badge?icon=infra:disk&text=x2` 之类;
+合成的 id 本身也可以再当图标用(`icon=infra:disk-array?rl=x2` 能当底图再合成)。
+象形合成引擎的完整用法见 x-cmd/draw 的 skill。
 
 ### 搜不到商标时 —— 用象形合成表达
 

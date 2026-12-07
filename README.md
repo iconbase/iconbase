@@ -2,6 +2,13 @@
 
 图标数据 —— 图标本体与它们的元信息。
 
+> **In English** — iconbase is an icon library for architecture diagrams: 18,795 icons in 49
+> categories, addressed as `<cat>:<concept>` so the key reads like the picture. The icons come
+> with their provenance and their terms. Use them online at
+> `https://x-cmd.com/iconbase/i/<cat>/<concept>.svg`, or take the files from this repository.
+> For agents, start at [`llms.txt`](llms.txt); the English docs are `CONTRIBUTING.en.md`,
+> `SKILL.en.md` and `docs/*.en.md`.
+
 ```
 icons/            图标本体(SVG,单行自包含)
 catalog.tsv       索引:<id>\t<中文>\t<English>
@@ -20,7 +27,7 @@ compose.json      哪些图标适合被合成(上下 / 框内嵌图)—— 构�
 取用:线上 `https://x-cmd.com/iconbase/i/<cat>/<concept>.svg`,
 或直接用本仓的文件。贡献见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-## 键名规范
+## 键名规范 · Key naming
 
 ```
 <cat>:<concept>            概念键 —— 别名,指向该分类当前推荐的版本
@@ -70,7 +77,7 @@ compose.json      哪些图标适合被合成(上下 / 框内嵌图)—— 构�
 | `aliyun` | 阿里云官方矢量图标包(2022 橙) | 阿里云 | 厂商图标包(商标归阿里云) |
 | `oci` | Oracle OCI 官方架构图标包(V24.2) | Oracle 云 | 厂商图标包(商标归 Oracle) |
 | `ibm` | IBM Cloud 官方架构图标包(architecture-icons) | IBM 云 | 厂商图标包(商标归 IBM) |
-| `brand` | Wikimedia Commons(公有领域模板) | 品牌标识 | PD-simple / PD-logo(素材本身);商标权另论,各归其权利人 |
+| `brand` | Wikimedia Commons(公有领域模板) | 其他品牌标识 | PD-simple / PD-logo(素材本身);商标权另论,各归其权利人 |
 | `si` | Simple Icons | 品牌标识(Simple Icons) | CC0-1.0(SI 包级);个别图标另有许可 |
 | `programming` | Simple Icons | 语言与框架 | CC0 |
 | `firebase` | Simple Icons | Firebase | CC0 |
@@ -90,7 +97,7 @@ compose.json      哪些图标适合被合成(上下 / 框内嵌图)—— 构�
 
 分类的出处与许可是数据,记在 [`cats.json`](cats.json)。
 
-## 版本化:自绘那批会迭代
+## 版本化:自绘那批会迭代 · Versions
 
 自绘的分类(除 `aws` `azure` `gcp` `brand` `bootstrap` 外的全部)画风还会变。
 一个概念可以有多个版本 —— 那是**评审时的产物**(v0 → v1 是每轮打分打出来的),
@@ -116,7 +123,7 @@ compose.json      哪些图标适合被合成(上下 / 框内嵌图)—— 构�
   `aws:ec2` 既是具体键也是别名。
 - `catalog.tsv` 只写**具体版本**的键;别名由构建生成,写进去构建直接报错。
 
-## 怎么取图标
+## 怎么取图标 · Getting icons
 
 线上(已加工成 sprite 与清单,按需取):
 
@@ -138,7 +145,7 @@ compose.json      哪些图标适合被合成(上下 / 框内嵌图)—— 构�
 curl -O https://raw.githubusercontent.com/iconbase/iconbase/main/icons/infra/v0/server.svg
 ```
 
-## 索引:catalog.tsv
+## 索引:catalog.tsv · The index
 
 每行一条,制表符分隔:`<id>\t<中文>\t<English>`。
 
@@ -153,7 +160,7 @@ infra/v0:router	路由器	Router
 `catalog.tsv` 是唯一事实源 —— 构建会校验它跟 `icons/` 里的文件一一对应:
 多一行、少一行、id 写错,直接报错。
 
-## 品牌图形:来源与许可
+## 品牌图形:来源与许可 · Brand marks
 
 `si:` / `brand:` / `bootstrap:` 里是**别人的商标**。著作权那层(CC0 / MIT / 公有领域)
 好办,商标那层才是雷区。
@@ -171,7 +178,7 @@ infra/v0:router	路由器	Router
 研究过程(查了哪个官方页面、条款怎么写、哪些品牌方撤了图标)在
 [iconbase/mneme 的 story](https://github.com/iconbase/mneme/blob/main/story/legal/261117.icon-brand-licensing/README.md)。
 
-## 目录
+## 目录 · What is in here
 
 ```
 icons/<cat>/<concept>.svg       图标原文件 —— 平铺分类
@@ -185,13 +192,13 @@ licenses/                      第三方素材的许可原文
 docs/icon-sources.md           各分类素材从哪来
 ```
 
-## 加一个图标
+## 加一个图标 · Adding an icon
 
 见 [CONTRIBUTING.md](CONTRIBUTING.md)。规矩很短:文件放进 `icons/<cat>/`,
 `catalog.tsv` 补一行,新建分类要在 `cats.json` 登记,
 构建会替你卡住漏掉的。
 
-## 许可与出处
+## 许可与出处 · Licensing
 
 - 本仓自绘图标:Apache-2.0(见 `LICENSE`)。
 - AWS / Azure / GCP 标识:来自各厂商自己的官方图标包
@@ -202,7 +209,7 @@ docs/icon-sources.md           各分类素材从哪来
 - `brand:` 里有一部分取自 Wikimedia Commons(公有领域 + 商标标记),
   见 `licenses/wikimedia-commons/`。
 
-## 这个仓在生态里的位置
+## 这个仓在生态里的位置 · Where this repository sits
 
 | 仓 | 放什么 |
 | --- | --- |
