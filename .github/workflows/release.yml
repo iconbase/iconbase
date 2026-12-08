@@ -1,0 +1,45 @@
+name: release
+
+# 资源库发版本 —— iconbase/iconbase 是资源库,资源库发布版本。
+#
+# 为什么要有 release:工具(CLI、agent)认「latest release 的固定链接」就能自己取到数据,
+# 不依赖站点活着,也不必知道哪个 commit。
+#   https://github.com/iconbase/iconbase/releases/latest/download/<资产名>
+#
+# 触发:
+#   push 到 main    每次提交发一版
+#   手动跑          补发
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # 发 release 用的是本仓自带的 GITHUB_TOKEN —— 不用配 secret
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # 数据自检 —— 不过就不发
+      - name: 自检
+        run: node scripts/check.mjs
+
+      - name: 打出 release 的资产
+        run: node scripts/build-release.mjs
+
+      - name: 发 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(git rev-parse --short=12 HEAD)
+          gh release view "$tag" >/dev/null 2>&1 || \
+            gh release create "$tag" --title "$tag" --notes "iconbase 数据 $tag(自动发版)"
+          gh release upload "$tag" dist-release/* --clobber
+          echo "发完了:https://github.com/iconbase/iconbase/releases/tag/$tag"
