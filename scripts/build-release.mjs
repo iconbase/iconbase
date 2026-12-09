@@ -92,9 +92,12 @@ for (const [cat, list] of icons) {
     const key = aliasOf(it.concrete);
     concreteToAlias.set(it.concrete, key);
     const row = catalog.get(it.concrete) || catalog.get(key);
-    if (!row) continue; // 没有名字的(整库搬入那批)不占搜索索引
-    names[key] = row.zh;
-    search.push({ id: key, descEn: row.en, viewBox: it.viewBox });
+    // 整库搬入的那批(si / bootstrap)没有手写的描述 —— 但**照样进搜索索引**:
+    // 站点能搜到它们,工具也得能搜到,不然两边的「库里有什么」对不上。
+    // 描述就用概念名(php、bootstrap……),中文名没有就不给。
+    if (row) names[key] = row.zh;
+    const descEn = row ? row.en : it.concrete.split(':').pop();
+    search.push({ id: key, descEn, viewBox: it.viewBox });
   }
 }
 /** 搜索索引里有的键(别名键) */
