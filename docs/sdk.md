@@ -5,7 +5,7 @@
 | | 发到 | 装 |
 | --- | --- | --- |
 | Rust | [crates.io](https://crates.io/crates/iconbase) | `cargo install iconbase` |
-| JS | [npm](https://www.npmjs.com/package/iconbase) | `npm i -g iconbase` |
+| JS | [npm](https://www.npmjs.com/package/@iconbase/cli) | `npm i -g @iconbase/cli` |
 
 源码在 [iconbase/sdk](https://github.com/iconbase/sdk)。两边都叫 `iconbase`,用法也基本一样。
 

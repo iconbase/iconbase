@@ -6,7 +6,7 @@ scripts, for CI, for agents.
 | | Published as | Install |
 | --- | --- | --- |
 | Rust | [crates.io](https://crates.io/crates/iconbase) | `cargo install iconbase` |
-| JS | [npm](https://www.npmjs.com/package/iconbase) | `npm i -g iconbase` |
+| JS | [npm](https://www.npmjs.com/package/@iconbase/cli) | `npm i -g @iconbase/cli` |
 
 The source is in [iconbase/sdk](https://github.com/iconbase/sdk). Both are called `iconbase`, and
 they take the same options.
