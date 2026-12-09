@@ -31,6 +31,7 @@ Composition is computed **locally** — no server call, and the website does not
 | `[ … ]` | Put inside — the right side is **looked up as an icon first**, and is text if there is no such icon |
 | `{ … }` | **Forced text** — whatever is inside is text, it is never looked up as an icon |
 | `@id` | **Forced icon** |
+| `#(style)` | **Style** — this icon in that palette |
 | `^` `^^` `_` `__` | A badge: upper right / upper left / lower right / lower left |
 | `--` `\|\|` | Layout: side by side / stacked |
 
@@ -53,6 +54,18 @@ infra:server--{infra:api}  the text "infra:api" on the right (braces force it to
 ```
 
 So a **mistyped id does not fail** — it turns into text, which you can see at once.
+
+**The icon comes first, always.** A word is looked up as an icon *before* it is read as
+base-plus-badge — so `aws:ecs_1` is the icon `aws:ecs_1` if the library has one, and only
+becomes `aws:ecs` with a badge when it does not. Write `aws:ecs_{1}` to be explicit.
+
+**A badge can hold an icon**, and does not need the `@`: `a^noto:1st-place-medal` is a badge
+showing that icon. `{noto:1st-place-medal}` would be the text instead.
+
+**A group can carry a badge**: `(a[b])^1` is the composed `a[b]` with a badge.
+
+**A style belongs to one icon**: `aws:ecs#(macaron)` is that icon in the macaron palette.
+Different parts may use different styles; the ones without a style use the global one.
 
 ## The middle slot
 
