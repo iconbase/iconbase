@@ -80,22 +80,34 @@ The library has no exact match for a lot of things — brand marks in particular
 people's trademarks, and some of them are not redistributed at all. **That does not mean the
 meaning cannot be expressed.** Composition is exactly what it is for.
 
+**One expression says how** — the URL is the expression:
+
 | To express | How |
 | --- | --- |
-| A count or a state | `/draw/badge?icon=<key>&rl=<text>` — a small badge on the lower right |
-| A badge that is itself an icon | `rl=@<key>` — the shape is its own background, no ring |
-| Text beside a shape | `/draw/icon-text?icon=<key>&text=<text>` |
-| Something inside a shape | `/draw/in?icon=<framed key>&in=<key>` (or `text=`) |
-| Two shapes as one | `/draw/stack?icons=<key1>,<key2>&layout=h` (side by side) or `layout=v` (stacked) |
+| A count or a state | `/draw/<key>^2` — a small badge on the upper right |
+| A badge that is itself an icon | `/draw/<key>^@<key>` — the shape is its own background, no ring |
+| Text beside a shape | `/draw/<key>--{text}` |
+| Something inside a shape | `/draw/<framed key>[<key>]` — or `{text}` for text |
+| Two shapes as one | `/draw/<key1>--<key2>` (side by side) or `<key1>||<key2>` (stacked) |
 
-Badge positions: `rl=` lower right, `ll=` lower left, `ru=` upper right, `lu=` upper left — and `c=`, dead centre rather than in a corner.
+The notation: `^` upper right, `^^` upper left, `_` lower right, `__` lower left — a badge on a
+corner; `--` side by side, `||` stacked; `[…]` puts something inside, `{…}` is forced text and
+`@<key>` is a forced icon. Anything else is looked up as an icon first, and is text if the
+library has no such icon. One badge per corner; up to five shapes stacked; no spaces (write
+`%20`).
+
+The older form still works — `/draw/badge?icon=<key>&rl=<text>` and friends — but new URLs use
+the expression.
+
+Badge positions in the older form: `rl=` lower right, `ll=` lower left, `ru=` upper right,
+`lu=` upper left — and `c=`, dead centre rather than in a corner.
 
 Tuning: `scale=` size · `ink=` ink colour (line icons take their colour from `currentColor`) · `d=` the distance between two shapes' centres in `stack` (1 = touching, 0.5 = half overlapped) · `px=` output size in pixels.
 
 The same URL always produces the same picture, so a composed URL can be committed, shared or cached.
 A composed icon can be composed again — `icon=infra:disk-array?rl=x2` works as the base of another composition.
 
-Gallery with copyable recipes: https://x-cmd.com/iconbase/docs/compose — the editor: https://x-cmd.com/iconbase/editor
+The expression, in full: https://x-cmd.com/iconbase/docs/expression — gallery with copyable recipes: https://x-cmd.com/iconbase/docs/compose — the editor: https://x-cmd.com/iconbase/editor
 
 ---
 

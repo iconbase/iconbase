@@ -1,0 +1,104 @@
+# Composition expressions — one piece of text says how an icon comes out
+
+Icons can be composed, and a composed icon can be composed again. This page is about **how to
+write one**.
+
+A single **expression** says how a composed icon comes out, and the URL is the expression:
+
+```
+https://x-cmd.com/iconbase/draw/infra:server^2
+```
+
+```
+infra:server^2                        a badge on the upper right
+infra:server_2                        a badge on the lower right
+infra:server^^2                       a badge on the upper left
+infra:server__2                       a badge on the lower left
+frame:whiteboard-teacher{Hello}        text inside a frame
+(frame:whiteboard-teacher)[infra:api]  an icon inside a frame
+infra:server--aws:ec2                 two icons side by side
+infra:server||{prod}                  one icon above a piece of text
+```
+
+Composition is computed **locally** — no server call, and the website does not have to be up.
+
+## The notation
+
+| Notation | Meaning |
+| --- | --- |
+| `category:concept` | An icon id (one of the library's) |
+| `( … )` | Grouping |
+| `[ … ]` | Put inside — the right side is **looked up as an icon first**, and is text if there is no such icon |
+| `{ … }` | **Forced text** — whatever is inside is text, it is never looked up as an icon |
+| `@id` | **Forced icon** |
+| `^` `^^` `_` `__` | A badge: upper right / upper left / lower right / lower left |
+| `--` `\|\|` | Layout: side by side / stacked |
+
+Text is not limited to English — `{你好}` and `{производство}` work just as well.
+
+## The general rule: a leaf is forced text, or looked up as an icon first
+
+This one rule covers every leaf (a single thing on its own):
+
+| Leaf | Meaning |
+| --- | --- |
+| `{…}` | Forced text |
+| `@id` | Forced icon |
+| Anything else (a bare word) | **Looked up as an icon first** — if the library has it, it is an icon; if not, it is text |
+
+```
+infra:server--aws:ec2      an icon on the right
+infra:server--hello         the text "hello" on the right
+infra:server--{infra:api}  the text "infra:api" on the right (braces force it to be text)
+```
+
+So a **mistyped id does not fail** — it turns into text, which you can see at once.
+
+## The middle slot
+
+When the content goes in the middle, how it is drawn depends on the outer icon:
+
+- The outer icon is a **frame or a base** (the `frame:` and `base:` categories — they declare
+  their own content area) → the content goes into that area
+- The outer icon is anything else → the content is pressed into the middle (a small badge with
+  a bubble behind it)
+
+In one sentence: **frames take content inside, everything else takes it in the middle.**
+
+## A few rules
+
+- **One badge per corner** — writing the same notation twice is an error (`infra:server^1^2` ✗)
+- **At most five icons stacked** — `a--b--c--d--e`
+- **No spaces** — write a space inside text as `%20`
+- **`?` `&` `#` `;` `/` `\` and whitespace are not allowed** — each of them means something
+  else to a URL, a proxy or a cache, and letting one through is how parameters get smuggled.
+  An expression is one segment of a path, not a query string
+- **An expression holds at least one icon** — so it always contains a colon and never collides
+  with the names of the techniques
+- At most eight levels deep and three hundred characters
+
+## The old form still works
+
+```
+/draw/badge?icon=infra:server&rl=2
+```
+
+It stays — addresses already in use keep working. But **new addresses use the expression**:
+shorter, nothing to escape, nothing to smuggle.
+
+Style parameters (palette, ink, size, output pixels) still travel in the query string — the
+expression has no `?` and no `&`, so nothing can be smuggled through it.
+
+## The command line
+
+```sh
+iconbase compose 'infra:server^2'          # compose (computed locally)
+iconbase get 'infra:server^2'               # the same: an expression is composed
+```
+
+## The specification
+
+The full grammar, the semantics, the validation and the error table are in
+[iconbase/sdk's spec](https://github.com/iconbase/sdk/blob/main/spec/compose.md) — both
+implementations (the website and the command line) run **the same cases**, so the two cannot
+drift apart.
