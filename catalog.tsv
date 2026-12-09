@@ -12659,7 +12659,7 @@ fluent:keycap-7	keycap: 7	keycap: 7
 fluent:keycap-8	keycap: 8	keycap: 8
 fluent:keycap-9	keycap: 9	keycap: 9
 fluent:keycap	keycap: *	keycap: *
-fluent:keycap-0023 fe0f 20e3	keycap: #	keycap: #
+fluent:keycap-0023-fe0f-20e3	keycap: #	keycap: #
 fluent:khanda	坎达	khanda
 fluent:kick-scooter	滑板车	kick scooter
 fluent:kimono	和服	kimono
