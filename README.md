@@ -2,12 +2,14 @@
 
 图标数据 —— 图标本体与它们的元信息。
 
-> **In English** — iconbase is an icon library for architecture diagrams: 18,795 icons in 49
+> **In English** — iconbase is an icon library for architecture diagrams: 18,795 icons in 48
 > categories, addressed as `<cat>:<concept>` so the key reads like the picture. The icons come
 > with their provenance and their terms. Use them online at
 > `https://x-cmd.com/iconbase/i/<cat>/<concept>.svg`, or take the files from this repository.
-> For agents, start at [`llms.txt`](llms.txt); the English docs are `CONTRIBUTING.en.md`,
-> `SKILL.en.md` and `docs/*.en.md`.
+> For scripts and agents there is a command line and libraries — `cargo install iconbase` or
+> `npm i -g iconbase`, see [`docs/sdk.en.md`](docs/sdk.en.md). For agents, start at
+> [`llms.txt`](llms.txt); the English docs are `CONTRIBUTING.en.md`, `SKILL.en.md` and
+> `docs/*.en.md`.
 
 ```
 icons/            图标本体(SVG,单行自包含)
@@ -26,6 +28,9 @@ compose.json      哪些图标适合被合成(上下 / 框内嵌图)—— 构�
 
 取用:线上 `https://x-cmd.com/iconbase/i/<cat>/<concept>.svg`,
 或直接用本仓的文件。贡献见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+命令行与 SDK(`cargo install iconbase` / `npm i -g iconbase`)见 [docs/sdk.md](docs/sdk.md) ——
+数据从本仓的 release 取,与网页同一个源头。
 
 ## 键名规范 · Key naming
 
