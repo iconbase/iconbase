@@ -20,6 +20,8 @@ frame:whiteboard-teacher{你好}          文字进框里
 (frame:whiteboard-teacher)[infra:api]  图标进框里
 infra:server--aws:ec2                 两枚左右并排
 infra:server||{生产}                   上面一枚图标、下面一段文字
+tri:(dev:architecture)(infra:server)(common:lock)   三个摆成三角
+square:(infra:server)(infra:api)(infra:disk)(infra:db)  四个摆成四格
 ```
 
 合成在**本地**算 —— 不调服务端,也不依赖站点活着。
@@ -36,6 +38,8 @@ infra:server||{生产}                   上面一枚图标、下面一段文字
 | `#(风格)` | **风格** —— 那一枚用那个配色 |
 | `^` `^^` `_` `__` | 角标:右上 / 左上 / 右下 / 左下 |
 | `--` `\|\|` | 布局:左右 / 上下 |
+| `tri:(…)(…)(…)` | **方框**:三个摆成三角(一个在上、两个在下) |
+| `square:(…)(…)(…)(…)` | **方框**:四个摆成四格(两行两列) |
 
 ## 通则:叶子要么强制文字,要么优先按图标认
 

@@ -22,6 +22,8 @@ frame:whiteboard-teacher{Hello}        text inside a frame
 (frame:whiteboard-teacher)[infra:api]  an icon inside a frame
 infra:server--aws:ec2                 two icons side by side
 infra:server||{prod}                  one icon above a piece of text
+tri:(dev:architecture)(infra:server)(common:lock)   three as a triangle
+square:(infra:server)(infra:api)(infra:disk)(infra:db)  four as a square
 ```
 
 Composition is computed **locally** — no server call, and the website does not have to be up.
@@ -38,6 +40,8 @@ Composition is computed **locally** — no server call, and the website does not
 | `#(style)` | **Style** — this icon in that palette |
 | `^` `^^` `_` `__` | A badge: upper right / upper left / lower right / lower left |
 | `--` `\|\|` | Layout: side by side / stacked |
+| `tri:(…)(…)(…)` | **Box**: three shapes as a triangle (one on top, two below) |
+| `square:(…)(…)(…)(…)` | **Box**: four shapes as a square (two by two) |
 
 Text is not limited to English — `{你好}` and `{производство}` work just as well.
 
