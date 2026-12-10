@@ -58,10 +58,10 @@ https://x-cmd.com/iconbase/api/icons.json?ids=a,b         按 id 取 data URI
 **象形合成**:
 
 ```
-https://x-cmd.com/iconbase/draw/icon-text?icon=<id>&text=<文字>
-https://x-cmd.com/iconbase/draw/in?icon=<框型id>&in=<内容id>
-https://x-cmd.com/iconbase/draw/badge?icon=<id>&rl=<数字>
-https://x-cmd.com/iconbase/draw/stack?icons=<id1>,<id2>&layout=h
+https://x-cmd.com/iconbase/draw/<id>--{<文字>}
+https://x-cmd.com/iconbase/draw/<框型id>[<内容id>]
+https://x-cmd.com/iconbase/draw/<id>_<数字>
+https://x-cmd.com/iconbase/draw/<id1>--<id2>
 ```
 
 键名规范:`<cat>:<concept>` 是别名(指向该分类当前推荐的版本),

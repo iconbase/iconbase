@@ -135,13 +135,14 @@ curl -L https://codeload.github.com/iconbase/iconbase/tar.gz/refs/heads/main | t
 - 路径跟着键名走:`infra:server` → `i/infra/server.svg`。
 - 想把图标内嵌进 SVG、PPT 或 HTML,用 data URI 接口(`ids=` 逗号分隔,一次最多 300 个)。
 - **要把全库拉下来**:读 `search-index.json` 拿键名,再按 300 一批打 `api/icons.json`;要 SVG 源码就逐个取 `i/` 下的文件。
-- 命令行(`iconbase`):`search <词>`、`get <键名> --out 文件`、`compose <方式> --icon X --rl Y`、`icons --ids a,b`。
+- 命令行(`iconbase`):`search <词>`、`get <键名> --out 文件`、`compose '<表达式>'`、`icons --ids a,b`。
 - 想看一枚图标的完整信息(名字、许可、出处、相关图标),打开 `https://x-cmd.com/iconbase/icon/<键名>` —— 那是服务端渲染的,agent 也能直接读。
 
 ### 5.3 合成
 
-**要合成**(角标、图内嵌图、图文并排)用 draw 的象形合成接口 —— `https://x-cmd.com/iconbase/draw/badge?icon=infra:disk&text=x2` 之类;
-合成的 id 本身也可以再当图标用(`icon=infra:disk-array?rl=x2` 能当底图再合成)。
+**要合成**(角标、图内嵌图、图文并排)用 draw 的象形合成接口 —— 一段**表达式**说清怎么合,
+地址就是它:`https://x-cmd.com/iconbase/draw/infra:disk^{x2}` 之类。
+**合成过的图标,它的 id 就是这段表达式** —— `infra:disk-array_x2` 能当底图再合成,也能直接用。
 象形合成引擎的完整用法见 x-cmd/draw 的 skill。
 
 ### 搜不到商标时 —— 用象形合成表达
@@ -151,26 +152,26 @@ curl -L https://codeload.github.com/iconbase/iconbase/tar.gz/refs/heads/main | t
 
 | 想表达 | 怎么合成 |
 | --- | --- |
-| 某个团队 | `/draw/icon-text?icon=people:team&text=IBM` —— 一堆人 + 文字标签 |
-| 某个角色的团队 | `/draw/icon-text?icon=people:lawyer&text=IBM` —— 主体图形一换,语义就不同 |
-| 一个生态 | `/draw/icon-text?icon=people:crowd&text=(vue)` |
-| 主体 + 版本 | `/draw/icon-text?icon=people:team&text=IBM v2` |
-| 框里放东西 | `/draw/in?icon=frame:browser&in=vis:bar` —— 白板、显示器、终端各有一块内容区 |
-| 角上挂状态标 | `/draw/badge?icon=infra:server&ll=@common:star` —— 角标里也能放图标 |
+| 某个团队 | `/draw/people:team--{IBM}` —— 一堆人 + 文字标签 |
+| 某个角色的团队 | `/draw/people:lawyer--{IBM}` —— 主体图形一换,语义就不同 |
+| 一个生态 | `/draw/people:crowd--{(vue)}` |
+| 主体 + 版本 | `/draw/people:team--{IBM%20v2}` |
+| 框里放东西 | `/draw/frame:browser[vis:bar]` —— 白板、显示器、终端各有一块内容区 |
+| 角上挂状态标 | `/draw/infra:server__@common:star` —— 角标里也能放图标 |
 
 **用文字标签,不用别人的 logo 图形** —— 这是指示性使用里最稳的一档:
 品牌名作为普通文字出现,用的是文字,不是商标图形,也不碰著作权。
 
-角标(`/draw/badge`)适合**计数与状态**(`rl=v2` 右上角一个「v2」的小气泡)——
+角标(`/draw/<键名>^2`)适合**计数与状态**(`_v2` 右下角一个「v2」的小气泡)——
 那是它本来的用法。但拿它挂品牌名会盖住主体图形,不好看:
-`?icon=people:team&ru=IBM` 那个气泡正好压在中间那个人的头上。
-**挂品牌名用 `icon-text`。**
+`people:team^IBM` 那个气泡正好压在中间那个人的头上。
+**挂品牌名用 `--{文字}`(文字标签)。**
 
 角标也能**挂图标**:`@` 后面写图标 id。图标角标**不带圆框** —— 图形自己的形状就是底,
 融进底图里(文字角标是深底白字,反过来:再套一圈底就把主体盖住了)。
-角点键 `lu= ru= ll= rl=` 各挂一枚,能混着挂;还有一位 `c=` —— 压在图形正中(不是角上):
-`?icon=infra:server&ll=@common:star&rl=@common:flag&ru=3&scale=0.8` —— 收藏、国别、计数,各占一角。
-正中的那位:`?icon=infra:server&c=@common:flag` —— 旗压在图形正中。
+角标记号 `^`(右上)、`^^`(左上)、`_`(右下)、`__`(左下)各挂一枚,能混着挂:
+`infra:server__@common:star_@common:flag^3` —— 收藏、国别、计数,各占一角。
+压在图形正中的那位用「放进里面」:`infra:server[@common:flag]`(不是框型的图标,内容压正中)。
 `scale=` 调角标大小(0.5~2)。
 
 **哪些图标适合被合成** —— 分片清单(manifest.<分类>.<片号>.json)的 `compose` 字段写着:上下、框内嵌图这两种搭配。

@@ -96,16 +96,13 @@ corner; `--` side by side, `||` stacked; `[…]` puts something inside, `{…}` 
 library has no such icon. One badge per corner; up to five shapes stacked; no spaces (write
 `%20`).
 
-The older form still works — `/draw/badge?icon=<key>&rl=<text>` and friends — but new URLs use
-the expression.
-
-Badge positions in the older form: `rl=` lower right, `ll=` lower left, `ru=` upper right,
-`lu=` upper left — and `c=`, dead centre rather than in a corner.
+**The id of a composed icon is that expression** — `infra:server^2` is not just a URL, it is the
+name of the icon: use it as the base of another composition, in `ids=`, anywhere a key goes.
 
 Tuning: `scale=` size · `ink=` ink colour (line icons take their colour from `currentColor`) · `d=` the distance between two shapes' centres in `stack` (1 = touching, 0.5 = half overlapped) · `px=` output size in pixels.
 
 The same URL always produces the same picture, so a composed URL can be committed, shared or cached.
-A composed icon can be composed again — `icon=infra:disk-array?rl=x2` works as the base of another composition.
+A composed icon can be composed again — `infra:disk-array_x2` works as the base of another composition.
 
 The expression, in full: https://x-cmd.com/iconbase/docs/expression — gallery with copyable recipes: https://x-cmd.com/iconbase/docs/compose — the editor: https://x-cmd.com/iconbase/editor
 

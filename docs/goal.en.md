@@ -65,10 +65,10 @@ https://x-cmd.com/iconbase/api/icons.json?ids=a,b         data URIs for the ids 
 **Glyph fusion**:
 
 ```
-https://x-cmd.com/iconbase/draw/icon-text?icon=<id>&text=<text>
-https://x-cmd.com/iconbase/draw/in?icon=<frame-id>&in=<content-id>
-https://x-cmd.com/iconbase/draw/badge?icon=<id>&rl=<number>
-https://x-cmd.com/iconbase/draw/stack?icons=<id1>,<id2>&layout=h
+https://x-cmd.com/iconbase/draw/<id>--{<text>}
+https://x-cmd.com/iconbase/draw/<frame-id>[<content-id>]
+https://x-cmd.com/iconbase/draw/<id>_<number>
+https://x-cmd.com/iconbase/draw/<id1>--<id2>
 ```
 
 Key naming: `<cat>:<concept>` is an alias pointing at the category's currently recommended

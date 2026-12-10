@@ -164,8 +164,9 @@ curl -L https://codeload.github.com/iconbase/iconbase/tar.gz/refs/heads/main | t
 ### 5.3 Composing
 
 Composition (a badge, something inside a shape, text beside a shape) goes through the draw
-endpoints — `https://x-cmd.com/iconbase/draw/badge?icon=infra:disk&text=x2` and the like; a
-composed id can be used as an icon in its own right (`icon=infra:disk-array?rl=x2`).
+endpoints — one **expression** says how it composes and the URL is that expression:
+`https://x-cmd.com/iconbase/draw/infra:disk^{x2}`. **The id of a composed icon is that
+expression** — `infra:disk-array_x2` can be used as an icon in its own right.
 The full engine is documented in the x-cmd/draw skill.
 
 ### When there is no trademark to find — express it with composition
@@ -176,29 +177,29 @@ redistributed at all (non-commercial, no-derivatives, terms that vary, unclear p
 
 | To express | How |
 | --- | --- |
-| A team | `/draw/icon-text?icon=people:team&text=IBM` — a crowd plus a text label |
-| A team in a particular role | `/draw/icon-text?icon=people:lawyer&text=IBM` — change the main shape and the meaning changes |
-| An ecosystem | `/draw/icon-text?icon=people:crowd&text=(vue)` |
-| A main shape plus a version | `/draw/icon-text?icon=people:team&text=IBM v2` |
-| Something inside a shape | `/draw/in?icon=frame:browser&in=vis:bar` — the whiteboard, display and terminal each have a content area |
-| A state badge on the corner | `/draw/badge?icon=infra:server&ll=@common:star` — a badge can carry an icon too |
+| A team | `/draw/people:team--{IBM}` — a crowd plus a text label |
+| A team in a particular role | `/draw/people:lawyer--{IBM}` — change the main shape and the meaning changes |
+| An ecosystem | `/draw/people:crowd--{(vue)}` |
+| A main shape plus a version | `/draw/people:team--{IBM%20v2}` |
+| Something inside a shape | `/draw/frame:browser[vis:bar]` — the whiteboard, display and terminal each have a content area |
+| A state badge on the corner | `/draw/infra:server__@common:star` — a badge can carry an icon too |
 
 **Use a text label, not somebody else's logo graphic** — that is the safest tier of indicative
 use: the brand name appears as ordinary text, so it is text and not a trademark graphic, and it
 never touches the copyright.
 
-The badge (`/draw/badge`) is for **counts and states** (`rl=v2` puts a small "v2" bubble on the
-upper right) — that is what it is for. But hanging a brand name on it covers the main shape and
-looks bad: `?icon=people:team&ru=IBM` puts the bubble exactly over the middle person's head.
-**Use `icon-text` for brand names.**
+The badge (`/draw/<key>^2`) is for **counts and states** (`_v2` puts a small "v2" bubble on the
+lower right) — that is what it is for. But hanging a brand name on it covers the main shape and
+looks bad: `people:team^IBM` puts the bubble exactly over the middle person's head.
+**Use `--{text}` (a text label) for brand names.**
 
 A badge can also **carry an icon**: put the icon id after `@`. An icon badge has **no ring** — the
 shape is its own background and blends into the base (a text badge is dark ground with light
-letters; the other way round, another ring would just cover the main shape). The corner keys
-`lu= ru= ll= rl=` each carry one and can be mixed; there is also `c=` — dead centre rather than in
-a corner: `?icon=infra:server&ll=@common:star&rl=@common:flag&ru=3&scale=0.8` — favourite,
-country, count, one corner each. The centred one: `?icon=infra:server&c=@common:flag` — the flag
-pressed into the middle of the shape. `scale=` sets the badge size (0.5–2).
+letters; the other way round, another ring would just cover the main shape). The corner markers
+`^` (upper right), `^^` (upper left), `_` (lower right), `__` (lower left) each carry one and can
+be mixed: `infra:server__@common:star_@common:flag^3` — favourite, country, count, one corner
+each. The centred one uses "put inside": `infra:server[@common:flag]` — on a shape that has no
+content area, the content is pressed into the middle. `scale=` sets the badge size (0.5–2).
 
 **Which icons suit composition** is written in the `compose` field of the shard manifests
 (`manifest.<category>.<shard>.json`): the stacked and the inside-a-frame combinations. The badge

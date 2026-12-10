@@ -10,7 +10,7 @@ iconbase 是给**人和 agent**用的图标库:18795 枚图标、48 个分类,�
 ```
 读 https://x-cmd.com/iconbase/llms.txt —— 那是 iconbase(图标库)的机器可读入口。
 按里面的说明检索图标:要语义准确的先查 search-index.json;库里没有精确对应的就用象形合成
-(/draw/icon-text?icon=<id>&text=<文字> 这类),把配方 URL 给我。
+(/draw/<id>--{<文字>} 这类),把配方 URL 给我。
 ```
 
 ## llms.txt
@@ -100,22 +100,31 @@ The library has no exact match for a lot of things — brand marks in particular
 people's trademarks, and some of them are not redistributed at all. **That does not mean the
 meaning cannot be expressed.** Composition is exactly what it is for.
 
+**One expression says how** — the URL is the expression:
+
 | To express | How |
 | --- | --- |
-| A count or a state | `/draw/badge?icon=<key>&rl=<text>` — a small badge on the lower right |
-| A badge that is itself an icon | `rl=@<key>` — the shape is its own background, no ring |
-| Text beside a shape | `/draw/icon-text?icon=<key>&text=<text>` |
-| Something inside a shape | `/draw/in?icon=<framed key>&in=<key>` (or `text=`) |
-| Two shapes as one | `/draw/stack?icons=<key1>,<key2>&layout=h` (side by side) or `layout=v` (stacked) |
+| A count or a state | `/draw/<key>^2` — a small badge on the upper right |
+| A badge that is itself an icon | `/draw/<key>^@<key>` — the shape is its own background, no ring |
+| Text beside a shape | `/draw/<key>--{text}` |
+| Something inside a shape | `/draw/<framed key>[<key>]` — or `{text}` for text |
+| Two shapes as one | `/draw/<key1>--<key2>` (side by side) or `<key1>||<key2>` (stacked) |
 
-Badge positions: `rl=` lower right, `ll=` lower left, `ru=` upper right, `lu=` upper left — and `c=`, dead centre rather than in a corner.
+The notation: `^` upper right, `^^` upper left, `_` lower right, `__` lower left — a badge on a
+corner; `--` side by side, `||` stacked; `[…]` puts something inside, `{…}` is forced text and
+`@<key>` is a forced icon. Anything else is looked up as an icon first, and is text if the
+library has no such icon. One badge per corner; up to five shapes stacked; no spaces (write
+`%20`).
+
+**The id of a composed icon is that expression** — `infra:server^2` is not just a URL, it is the
+name of the icon: use it as the base of another composition, in `ids=`, anywhere a key goes.
 
 Tuning: `scale=` size · `ink=` ink colour (line icons take their colour from `currentColor`) · `d=` the distance between two shapes' centres in `stack` (1 = touching, 0.5 = half overlapped) · `px=` output size in pixels.
 
 The same URL always produces the same picture, so a composed URL can be committed, shared or cached.
-A composed icon can be composed again — `icon=infra:disk-array?rl=x2` works as the base of another composition.
+A composed icon can be composed again — `infra:disk-array_x2` works as the base of another composition.
 
-Gallery with copyable recipes: https://x-cmd.com/iconbase/docs/compose — the editor: https://x-cmd.com/iconbase/editor
+The expression, in full: https://x-cmd.com/iconbase/docs/expression — gallery with copyable recipes: https://x-cmd.com/iconbase/docs/compose — the editor: https://x-cmd.com/iconbase/editor
 
 ---
 
@@ -189,24 +198,226 @@ The library has no exact match for a lot of things — brand marks in particular
 people's trademarks, and some of them are not redistributed at all. **That does not mean the
 meaning cannot be expressed.** Composition is exactly what it is for.
 
+**One expression says how** — the URL is the expression:
+
 | To express | How |
 | --- | --- |
-| A count or a state | `/draw/badge?icon=<key>&rl=<text>` — a small badge on the lower right |
-| A badge that is itself an icon | `rl=@<key>` — the shape is its own background, no ring |
-| Text beside a shape | `/draw/icon-text?icon=<key>&text=<text>` |
-| Something inside a shape | `/draw/in?icon=<framed key>&in=<key>` (or `text=`) |
-| Two shapes as one | `/draw/stack?icons=<key1>,<key2>&layout=h` (side by side) or `layout=v` (stacked) |
+| A count or a state | `/draw/<key>^2` — a small badge on the upper right |
+| A badge that is itself an icon | `/draw/<key>^@<key>` — the shape is its own background, no ring |
+| Text beside a shape | `/draw/<key>--{text}` |
+| Something inside a shape | `/draw/<framed key>[<key>]` — or `{text}` for text |
+| Two shapes as one | `/draw/<key1>--<key2>` (side by side) or `<key1>||<key2>` (stacked) |
 
-Badge positions: `rl=` lower right, `ll=` lower left, `ru=` upper right, `lu=` upper left — and `c=`, dead centre rather than in a corner.
+The notation: `^` upper right, `^^` upper left, `_` lower right, `__` lower left — a badge on a
+corner; `--` side by side, `||` stacked; `[…]` puts something inside, `{…}` is forced text and
+`@<key>` is a forced icon. Anything else is looked up as an icon first, and is text if the
+library has no such icon. One badge per corner; up to five shapes stacked; no spaces (write
+`%20`).
+
+**The id of a composed icon is that expression** — `infra:server^2` is not just a URL, it is the
+name of the icon: use it as the base of another composition, in `ids=`, anywhere a key goes.
 
 Tuning: `scale=` size · `ink=` ink colour (line icons take their colour from `currentColor`) · `d=` the distance between two shapes' centres in `stack` (1 = touching, 0.5 = half overlapped) · `px=` output size in pixels.
 
 The same URL always produces the same picture, so a composed URL can be committed, shared or cached.
-A composed icon can be composed again — `icon=infra:disk-array?rl=x2` works as the base of another composition.
+A composed icon can be composed again — `infra:disk-array_x2` works as the base of another composition.
 
-Gallery with copyable recipes: https://x-cmd.com/iconbase/docs/compose — the editor: https://x-cmd.com/iconbase/editor
+The expression, in full: https://x-cmd.com/iconbase/docs/expression — gallery with copyable recipes: https://x-cmd.com/iconbase/docs/compose — the editor: https://x-cmd.com/iconbase/editor
+
+
+## The same thing has different names — concepts are normalised
+
+Vendors name the same thing differently, and the catalogue keeps each vendor's own name. `concepts.json` normalises that:
+
+> 云主机 = 虚拟机 = virtual machine — one concept, several icons: `aws:ec2`, `azure:vm`, `aliyun:ecs`, `gcp:gce`.
+
+It also carries:
+
+- **aliases** — other words for the same thing. `usa` finds the United States flag; `pad` finds the tablet; `虚拟机` finds every vendor's virtual machine.
+- **modifiers** — words that modify another icon rather than name one: country names, `1st`, `好`. They belong on a badge, never as the subject of a search.
 
 ---
+
+## Rules that matter
+
+- **Self-drawn icons** (infra, db, ai, k8s, sec, vis, travel, …) are Apache-2.0 — use them freely, keep the NOTICE.
+- **Cloud vendor marks** (aws, azure, gcp, aliyun, oci) are the vendors' own artwork — use them as they are. Do not recolour, reshape or stretch them.
+- **Brand marks** (si) carry the terms of whoever owns the mark. Check the licence conclusion on the icon's page before using one; `caution` means indicative reference only.
+- **Do not redraw a brand mark** to get around its terms — compose the meaning instead: a generic shape plus a text label.
+
+The category decides how the licence is counted. Don't mix them.
+
+Details: [icons that are not included, and how to compose instead](https://github.com/iconbase/iconbase/blob/main/docs/not-included.md) · [terms and current state](https://github.com/iconbase/iconbase/blob/main/docs/goal.md) · [the skill, in full](https://github.com/iconbase/iconbase/blob/main/SKILL.md) · [contributing](https://github.com/iconbase/iconbase/blob/main/CONTRIBUTING.md)
+
+```
+
+| Field | What it is |
+| --- | --- |
+| `id` | the key — `<cat>:<concept>` |
+| `descEn` | the English name |
+| `shard` | which sprite file holds it (a sprite is a file of `<symbol>`s, at most 80) |
+| `viewBox` | its canvas |
+
+**To list by category**, read `index.json` — 49 categories, with counts and the shards each one
+uses — and filter `search-index.json` on the `id` prefix (`infra:`, `db:`, `si:` …).
+
+**To list with Chinese names**, join against `names.zh.json` (id → 名字). Join against
+`concepts.json` to get the aliases and the cross-vendor concept groups.
+
+---
+
+## 2 · Downloading
+
+```sh
+# one icon — the path follows the key
+curl -O https://x-cmd.com/iconbase/i/infra/server.svg
+
+# up to 300 at a time, as data URIs you can inline directly
+curl 'https://x-cmd.com/iconbase/api/icons.json?ids=infra:server,db:locked'
+
+# the whole library, as source — the public data repository
+curl -L https://codeload.github.com/iconbase/iconbase/tar.gz/refs/heads/main | tar xz
+```
+
+- The path follows the key: `infra:server` → `i/infra/server.svg`.
+- To embed an icon in SVG, HTML, slides or a document, use the data URI endpoint (`ids=`, comma
+  separated, up to 300 per request).
+- **To pull everything programmatically**: read `search-index.json` for the keys, then fetch
+  `api/icons.json` in batches of 300 — or the files under `i/` one by one if you want the SVG
+  source rather than data URIs.
+- The command line does the same thing: `iconbase get <key> --out file.svg`, `iconbase icons --ids a,b`.
+
+---
+
+## 3 · Composing
+
+The library has no exact match for a lot of things — brand marks in particular are other
+people's trademarks, and some of them are not redistributed at all. **That does not mean the
+meaning cannot be expressed.** Composition is exactly what it is for.
+
+**One expression says how** — the URL is the expression:
+
+| To express | How |
+| --- | --- |
+| A count or a state | `/draw/<key>^2` — a small badge on the upper right |
+| A badge that is itself an icon | `/draw/<key>^@<key>` — the shape is its own background, no ring |
+| Text beside a shape | `/draw/<key>--{text}` |
+| Something inside a shape | `/draw/<framed key>[<key>]` — or `{text}` for text |
+| Two shapes as one | `/draw/<key1>--<key2>` (side by side) or `<key1>||<key2>` (stacked) |
+
+The notation: `^` upper right, `^^` upper left, `_` lower right, `__` lower left — a badge on a
+corner; `--` side by side, `||` stacked; `[…]` puts something inside, `{…}` is forced text and
+`@<key>` is a forced icon. Anything else is looked up as an icon first, and is text if the
+library has no such icon. One badge per corner; up to five shapes stacked; no spaces (write
+`%20`).
+
+**The id of a composed icon is that expression** — `infra:server^2` is not just a URL, it is the
+name of the icon: use it as the base of another composition, in `ids=`, anywhere a key goes.
+
+Tuning: `scale=` size · `ink=` ink colour (line icons take their colour from `currentColor`) · `d=` the distance between two shapes' centres in `stack` (1 = touching, 0.5 = half overlapped) · `px=` output size in pixels.
+
+The same URL always produces the same picture, so a composed URL can be committed, shared or cached.
+A composed icon can be composed again — `infra:disk-array_x2` works as the base of another composition.
+
+The expression, in full: https://x-cmd.com/iconbase/docs/expression — gallery with copyable recipes: https://x-cmd.com/iconbase/docs/compose — the editor: https://x-cmd.com/iconbase/editor
+
+
+## The same thing has different names — concepts are normalised
+
+Vendors name the same thing differently, and the catalogue keeps each vendor's own name. `concepts.json` normalises that:
+
+> 云主机 = 虚拟机 = virtual machine — one concept, several icons: `aws:ec2`, `azure:vm`, `aliyun:ecs`, `gcp:gce`.
+
+It also carries:
+
+- **aliases** — other words for the same thing. `usa` finds the United States flag; `pad` finds the tablet; `虚拟机` finds every vendor's virtual machine.
+- **modifiers** — words that modify another icon rather than name one: country names, `1st`, `好`. They belong on a badge, never as the subject of a search.
+
+---
+
+## Rules that matter
+
+- **Self-drawn icons** (infra, db, ai, k8s, sec, vis, travel, …) are Apache-2.0 — use them freely, keep the NOTICE.
+- **Cloud vendor marks** (aws, azure, gcp, aliyun, oci) are the vendors' own artwork — use them as they are. Do not recolour, reshape or stretch them.
+- **Brand marks** (si) carry the terms of whoever owns the mark. Check the licence conclusion on the icon's page before using one; `caution` means indicative reference only.
+- **Do not redraw a brand mark** to get around its terms — compose the meaning instead: a generic shape plus a text label.
+
+The category decides how the licence is counted. Don't mix them.
+
+Details: [icons that are not included, and how to compose instead](https://github.com/iconbase/iconbase/blob/main/docs/not-included.md) · [terms and current state](https://github.com/iconbase/iconbase/blob/main/docs/goal.md) · [the skill, in full](https://github.com/iconbase/iconbase/blob/main/SKILL.md) · [contributing](https://github.com/iconbase/iconbase/blob/main/CONTRIBUTING.md)
+
+```
+
+| Field | What it is |
+| --- | --- |
+| `id` | the key — `<cat>:<concept>` |
+| `descEn` | the English name |
+| `shard` | which sprite file holds it (a sprite is a file of `<symbol>`s, at most 80) |
+| `viewBox` | its canvas |
+
+**To list by category**, read `index.json` — 49 categories, with counts and the shards each one
+uses — and filter `search-index.json` on the `id` prefix (`infra:`, `db:`, `si:` …).
+
+**To list with Chinese names**, join against `names.zh.json` (id → 名字). Join against
+`concepts.json` to get the aliases and the cross-vendor concept groups.
+
+---
+
+## 2 · Downloading
+
+```sh
+# one icon — the path follows the key
+curl -O https://x-cmd.com/iconbase/i/infra/server.svg
+
+# up to 300 at a time, as data URIs you can inline directly
+curl 'https://x-cmd.com/iconbase/api/icons.json?ids=infra:server,db:locked'
+
+# the whole library, as source — the public data repository
+curl -L https://codeload.github.com/iconbase/iconbase/tar.gz/refs/heads/main | tar xz
+```
+
+- The path follows the key: `infra:server` → `i/infra/server.svg`.
+- To embed an icon in SVG, HTML, slides or a document, use the data URI endpoint (`ids=`, comma
+  separated, up to 300 per request).
+- **To pull everything programmatically**: read `search-index.json` for the keys, then fetch
+  `api/icons.json` in batches of 300 — or the files under `i/` one by one if you want the SVG
+  source rather than data URIs.
+- The command line does the same thing: `iconbase get <key> --out file.svg`, `iconbase icons --ids a,b`.
+
+---
+
+## 3 · Composing
+
+The library has no exact match for a lot of things — brand marks in particular are other
+people's trademarks, and some of them are not redistributed at all. **That does not mean the
+meaning cannot be expressed.** Composition is exactly what it is for.
+
+**One expression says how** — the URL is the expression:
+
+| To express | How |
+| --- | --- |
+| A count or a state | `/draw/<key>^2` — a small badge on the upper right |
+| A badge that is itself an icon | `/draw/<key>^@<key>` — the shape is its own background, no ring |
+| Text beside a shape | `/draw/<key>--{text}` |
+| Something inside a shape | `/draw/<framed key>[<key>]` — or `{text}` for text |
+| Two shapes as one | `/draw/<key1>--<key2>` (side by side) or `<key1>||<key2>` (stacked) |
+
+The notation: `^` upper right, `^^` upper left, `_` lower right, `__` lower left — a badge on a
+corner; `--` side by side, `||` stacked; `[…]` puts something inside, `{…}` is forced text and
+`@<key>` is a forced icon. Anything else is looked up as an icon first, and is text if the
+library has no such icon. One badge per corner; up to five shapes stacked; no spaces (write
+`%20`).
+
+**The id of a composed icon is that expression** — `infra:server^2` is not just a URL, it is the
+name of the icon: use it as the base of another composition, in `ids=`, anywhere a key goes.
+
+Tuning: `scale=` size · `ink=` ink colour (line icons take their colour from `currentColor`) · `d=` the distance between two shapes' centres in `stack` (1 = touching, 0.5 = half overlapped) · `px=` output size in pixels.
+
+The same URL always produces the same picture, so a composed URL can be committed, shared or cached.
+A composed icon can be composed again — `infra:disk-array_x2` works as the base of another composition.
+
+The expression, in full: https://x-cmd.com/iconbase/docs/expression — gallery with copyable recipes: https://x-cmd.com/iconbase/docs/compose — the editor: https://x-cmd.com/iconbase/editor
+
 
 ## The same thing has different names — concepts are normalised
 
@@ -253,21 +464,31 @@ It also carries:
 
 Brand marks are other people's trademarks, and some of them are not redistributed at all. That does not mean the meaning cannot be expressed — composition is exactly what it is for.
 
+**One expression says how** — the URL is the expression, and the expression is also the id of the composed icon:
+
 | To express | How |
 | --- | --- |
-| A count or a state | `/draw/badge?icon=<key>&rl=<text>` — a small badge on the lower right |
-| A badge that is itself an icon | `rl=@<key>` — the shape is its own background, no ring |
-| Text beside a shape | `/draw/icon-text?icon=<key>&text=<text>` |
-| Something inside a shape | `/draw/in?icon=<framed key>&in=<key>` (or `text=`) |
-| Two shapes as one | `/draw/stack?icons=<key1>,<key2>&layout=h` (side by side) or `layout=v` (stacked) |
+| A count or a state | `/draw/<key>^2` — a small badge on the upper right |
+| A badge that is itself an icon | `/draw/<key>^@<key>` — the shape is its own background, no ring |
+| Text beside a shape | `/draw/<key>--{text}` |
+| Something inside a shape | `/draw/<framed key>[<key>]` — or `{text}` for text |
+| Two shapes as one | `/draw/<key1>--<key2>` (side by side) or `<key1>||<key2>` (stacked) |
 
-Badge positions: `rl=` lower right, `ll=` lower left, `ru=` upper right, `lu=` upper left — and `c=`, dead centre rather than in a corner.
+The notation: `^` upper right, `^^` upper left, `_` lower right, `__` lower left — a badge on a
+corner; `--` side by side, `||` stacked; `[…]` puts something inside, `{…}` is forced text and
+`@<key>` is a forced icon. Anything else is looked up as an icon first, and is text if the
+library has no such icon. One badge per corner; up to five shapes stacked; no spaces (write
+`%20`).
+
+**The id of a composed icon is that expression** — `infra:server^2` is not just a URL, it is the
+name of the icon: use it as the base of another composition, in `ids=`, anywhere a key goes.
 
 Tuning: `scale=` size · `ink=` ink colour (line icons take their colour from `currentColor`) · `d=` the distance between two shapes' centres in `stack` (1 = touching, 0.5 = half overlapped) · `px=` output size in pixels.
 
 The same URL always produces the same picture, so a composed URL can be committed, shared or cached.
 
-Gallery with copyable recipes: https://x-cmd.com/iconbase/docs/compose — the editor: https://x-cmd.com/iconbase/editor
+The expression, in full: https://x-cmd.com/iconbase/docs/expression — gallery with copyable recipes: https://x-cmd.com/iconbase/docs/compose — the editor: https://x-cmd.com/iconbase/editor
+
 
 ## Rules that matter
 
@@ -425,13 +646,14 @@ curl -L https://codeload.github.com/iconbase/iconbase/tar.gz/refs/heads/main | t
 - 路径跟着键名走:`infra:server` → `i/infra/server.svg`。
 - 想把图标内嵌进 SVG、PPT 或 HTML,用 data URI 接口(`ids=` 逗号分隔,一次最多 300 个)。
 - **要把全库拉下来**:读 `search-index.json` 拿键名,再按 300 一批打 `api/icons.json`;要 SVG 源码就逐个取 `i/` 下的文件。
-- 命令行(`iconbase`):`search <词>`、`get <键名> --out 文件`、`compose <方式> --icon X --rl Y`、`icons --ids a,b`。
+- 命令行(`iconbase`):`search <词>`、`get <键名> --out 文件`、`compose '<表达式>'`、`icons --ids a,b`。
 - 想看一枚图标的完整信息(名字、许可、出处、相关图标),打开 `https://x-cmd.com/iconbase/icon/<键名>` —— 那是服务端渲染的,agent 也能直接读。
 
 ### 5.3 合成
 
-**要合成**(角标、图内嵌图、图文并排)用 draw 的象形合成接口 —— `https://x-cmd.com/iconbase/draw/badge?icon=infra:disk&text=x2` 之类;
-合成的 id 本身也可以再当图标用(`icon=infra:disk-array?rl=x2` 能当底图再合成)。
+**要合成**(角标、图内嵌图、图文并排)用 draw 的象形合成接口 —— 一段**表达式**说清怎么合,
+地址就是它:`https://x-cmd.com/iconbase/draw/infra:disk^{x2}` 之类。
+**合成过的图标,它的 id 就是这段表达式** —— `infra:disk-array_x2` 能当底图再合成,也能直接用。
 象形合成引擎的完整用法见 x-cmd/draw 的 skill。
 
 ### 搜不到商标时 —— 用象形合成表达
@@ -441,26 +663,26 @@ curl -L https://codeload.github.com/iconbase/iconbase/tar.gz/refs/heads/main | t
 
 | 想表达 | 怎么合成 |
 | --- | --- |
-| 某个团队 | `/draw/icon-text?icon=people:team&text=IBM` —— 一堆人 + 文字标签 |
-| 某个角色的团队 | `/draw/icon-text?icon=people:lawyer&text=IBM` —— 主体图形一换,语义就不同 |
-| 一个生态 | `/draw/icon-text?icon=people:crowd&text=(vue)` |
-| 主体 + 版本 | `/draw/icon-text?icon=people:team&text=IBM v2` |
-| 框里放东西 | `/draw/in?icon=frame:browser&in=vis:bar` —— 白板、显示器、终端各有一块内容区 |
-| 角上挂状态标 | `/draw/badge?icon=infra:server&ll=@common:star` —— 角标里也能放图标 |
+| 某个团队 | `/draw/people:team--{IBM}` —— 一堆人 + 文字标签 |
+| 某个角色的团队 | `/draw/people:lawyer--{IBM}` —— 主体图形一换,语义就不同 |
+| 一个生态 | `/draw/people:crowd--{(vue)}` |
+| 主体 + 版本 | `/draw/people:team--{IBM%20v2}` |
+| 框里放东西 | `/draw/frame:browser[vis:bar]` —— 白板、显示器、终端各有一块内容区 |
+| 角上挂状态标 | `/draw/infra:server__@common:star` —— 角标里也能放图标 |
 
 **用文字标签,不用别人的 logo 图形** —— 这是指示性使用里最稳的一档:
 品牌名作为普通文字出现,用的是文字,不是商标图形,也不碰著作权。
 
-角标(`/draw/badge`)适合**计数与状态**(`rl=v2` 右上角一个「v2」的小气泡)——
+角标(`/draw/<键名>^2`)适合**计数与状态**(`_v2` 右下角一个「v2」的小气泡)——
 那是它本来的用法。但拿它挂品牌名会盖住主体图形,不好看:
-`?icon=people:team&ru=IBM` 那个气泡正好压在中间那个人的头上。
-**挂品牌名用 `icon-text`。**
+`people:team^IBM` 那个气泡正好压在中间那个人的头上。
+**挂品牌名用 `--{文字}`(文字标签)。**
 
 角标也能**挂图标**:`@` 后面写图标 id。图标角标**不带圆框** —— 图形自己的形状就是底,
 融进底图里(文字角标是深底白字,反过来:再套一圈底就把主体盖住了)。
-角点键 `lu= ru= ll= rl=` 各挂一枚,能混着挂;还有一位 `c=` —— 压在图形正中(不是角上):
-`?icon=infra:server&ll=@common:star&rl=@common:flag&ru=3&scale=0.8` —— 收藏、国别、计数,各占一角。
-正中的那位:`?icon=infra:server&c=@common:flag` —— 旗压在图形正中。
+角标记号 `^`(右上)、`^^`(左上)、`_`(右下)、`__`(左下)各挂一枚,能混着挂:
+`infra:server__@common:star_@common:flag^3` —— 收藏、国别、计数,各占一角。
+压在图形正中的那位用「放进里面」:`infra:server[@common:flag]`(不是框型的图标,内容压正中)。
 `scale=` 调角标大小(0.5~2)。
 
 **哪些图标适合被合成** —— 分片清单(manifest.<分类>.<片号>.json)的 `compose` 字段写着:上下、框内嵌图这两种搭配。
@@ -536,7 +758,7 @@ curl -L https://codeload.github.com/iconbase/iconbase/tar.gz/refs/heads/main | t
 2. **取字节** —— `api/icons.json?ids=<id1>,<id2>` 一次拿多个,返回 data URI,
    直接内联进 SVG / HTML / Markdown。
 3. **语义不准就用合成** —— 库里没有精确对应的,别硬凑一枚。用主体图形 + 文字标签:
-   `draw/icon-text?icon=people:team&text=IBM`。
+   `draw/people:team--{IBM}`。
    四种手法见 [合成 Gallery](https://x-cmd.com/iconbase/compose)。
 4. **别自己画商标** —— 品牌标识用**文字标签**表达,不要转载别人的 logo 图形。
    哪些我们不收、为什么,见 [不引入的 icon](not-included.md)。

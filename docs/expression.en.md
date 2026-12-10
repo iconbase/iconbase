@@ -9,6 +9,10 @@ A single **expression** says how a composed icon comes out, and the URL is the e
 https://x-cmd.com/iconbase/draw/infra:server^2
 ```
 
+**The id of a composed icon is that expression** — `infra:server^2` is not just an address, it is
+the name of the icon: it works as the base of another composition, it fits in `ids=`, it goes
+anywhere a key goes.
+
 ```
 infra:server^2                        a badge on the upper right
 infra:server_2                        a badge on the lower right
@@ -90,14 +94,12 @@ In one sentence: **frames take content inside, everything else takes it in the m
   with the names of the techniques
 - At most eight levels deep and three hundred characters
 
-## The old form still works
+## Old addresses keep working
 
-```
-/draw/badge?icon=infra:server&rl=2
-```
-
-It stays — addresses already in use keep working. But **new addresses use the expression**:
-shorter, nothing to escape, nothing to smuggle.
+Addresses already in use keep working. But **new addresses use the expression, always**: shorter,
+nothing to escape, nothing to smuggle. The grammar of the older form and the mapping onto the
+expression live in the [spec](https://github.com/iconbase/sdk/blob/main/spec/compose.md) — that is
+a specification, not a set of addresses to copy.
 
 Style parameters (palette, ink, size, output pixels) still travel in the query string — the
 expression has no `?` and no `&`, so nothing can be smuggled through it.
