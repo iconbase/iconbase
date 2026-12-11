@@ -27,5 +27,5 @@ jobs:
       # (第三方的不量:条款不许改,量了也改不得)
       - name: 量自绘图标
         run: |
-          npm install -g visionlint@0.3.2
+          npm install -g visionlint@0.3.3
           node scripts/lint-logos.mjs
