@@ -22,3 +22,10 @@ jobs:
           node-version: '20'
       # SVG 单行、索引与文件一一对应、分类登记、品牌许可记录齐备
       - run: node scripts/check.mjs
+
+      # 自绘图标也量一遍 —— 好不好认,24px 的格子里说了算
+      # (第三方的不量:条款不许改,量了也改不得)
+      - name: 量自绘图标
+        run: |
+          npm install -g visionlint@0.3.2
+          node scripts/lint-logos.mjs
