@@ -23,6 +23,13 @@ if (!selfCats.length) {
   process.exit(1);
 }
 
+// 版本钉死 —— PATH 上的 vlint 可能是个旧版,数就不一样(踩过:全局是 0.3.3,
+// 报出来的色相问题比 0.5.2 多一大截)。CI 里 npm i -g visionlint@0.5.2 装的就是它,
+// npx 会直接用它。
+const VLINT = ['npx', '-y', 'visionlint@0.5.2'];
+// 豁免清单:多色相但那是故意的(流程图的节点、分子模型的原子、调色盘的颜料)
+const IGNORE_FILE = join(ROOT, 'lint-ignore.json');
+
 const problems = [];
 let total = 0;
 
@@ -30,7 +37,8 @@ for (const cat of selfCats) {
   const dir = join(ICONS, cat);
   let out;
   try {
-    out = execFileSync('vlint', ['check', dir, '--scope', 'logo', '--json'], {
+    out = execFileSync(VLINT[0], [...VLINT.slice(1), 'check', dir, '--scope', 'logo',
+                                   '--at', '24', '--json', '--ignore', IGNORE_FILE], {
       encoding: 'utf8',
       maxBuffer: 64 * 1024 * 1024,
     });

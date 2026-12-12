@@ -1,0 +1,20 @@
+{
+  "_说明": "审美 lint 的豁免:这些不是毛病,是故意的。改这里要在 mneme 记一笔。",
+  "ignore": [
+    {
+      "rule": "logo-hues",
+      "urls": ["icons/vis/v0/flowchart.svg", "icons/vis/v1/flowchart.svg", "icons/vis/v2/flowchart.svg"],
+      "_为什么": "流程图的不同节点就是不同颜色(跟写代码的语法高亮一个道理)—— 统一成一种颜色,意思就没了"
+    },
+    {
+      "rule": "logo-hues",
+      "urls": ["icons/phy/v0/molecular-model.svg"],
+      "_为什么": "分子模型里不同原子用不同颜色,那是它的意思"
+    },
+    {
+      "rule": "logo-hues",
+      "urls": ["icons/people/v0/designer.svg"],
+      "_为什么": "调色盘上那几坨颜料,多色就是画家的意思"
+    }
+  ]
+}
