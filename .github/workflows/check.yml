@@ -27,7 +27,7 @@ jobs:
       # 但泄的是内部结构 —— 有私有仓、它怎么存、按什么路径存。
       - name: 查私有仓的痕迹
         run: |
-          if grep -rInE 'iconbase/mneme|visionlint-dev/mneme' \
+          if grep -rInE 'iconbase/mnem[e]|visionlint-dev/mnem[e]' \
                --include='*.md' --include='*.yml' --include='*.mjs' --include='*.json' \
                --exclude-dir=review --exclude-dir=node_modules . ; then
             echo '::error::公开仓里出现了私有仓的名字或链接 —— 去掉(mneme #14)'
