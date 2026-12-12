@@ -179,8 +179,8 @@ infra/v0:router	路由器	Router
 别的系列(bootstrap / iconpark / emoji / 厂商包)是整库同一许可,分类级就够,没有逐图标信息可写。
 
 **我们怎么用**:指示性引用 —— 不改色不改形、不暗示背书、不与自有品牌并列成 lockup。
-研究过程(查了哪个官方页面、条款怎么写、哪些品牌方撤了图标)在
-[iconbase/mneme 的 story](https://github.com/iconbase/mneme/blob/main/story/legal/261117.icon-brand-licensing/README.md)。
+结论逐条记在 [`NOTICE.md`](NOTICE.md);研究过程(查了哪个官方页面、条款怎么写、
+哪些品牌方撤了图标)属于内部记录,不公开。
 
 ## 目录 · What is in here
 
@@ -217,6 +217,5 @@ docs/icon-sources.md           各分类素材从哪来
 | --- | --- |
 | **iconbase/iconbase**(本仓) | 图标数据 + 许可记录 —— 发布源,外部贡献进这里 |
 | `iconbase/service` | 站点与边缘(闭源) |
-| `iconbase/mneme` | 设计与历史(私有) |
 
 本仓的改动合入后,由 service 仓从本仓取数再发布。

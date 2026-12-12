@@ -18,5 +18,5 @@ c=json.load(open('cats.json'))
 print(' '.join(k for k,v in c.items() if '自绘' in str(v.get('source'))))"); do
   vlint check "icons/$c" --scope logo --json > "/tmp/ib-lint-json/$c.json" 2>/dev/null || true
 done
-node ../mneme/scripts/render-lint-sheets.mjs /tmp/ib-lint-json review/lint
+# 渲染脚本在内部仓里(不公开),它要的输入就是上面那份 JSON
 ```

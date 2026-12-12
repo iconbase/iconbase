@@ -26,8 +26,7 @@
 **原则上不收单个品牌** —— `si:` 分类是 Simple Icons 整库,三千多个品牌标识都在那儿,
 来源与逐图标的许可都由它给(`si-manifest.json`)。`bootstrap:` 是第三方库整库。
 
-这类的判断过程(查了哪个官方页面、条款怎么写、哪些品牌方撤了图标)在
-[iconbase/mneme 的 story](https://github.com/iconbase/mneme/blob/main/story/legal/261117.icon-brand-licensing/README.md),
+这类的判断过程(查了哪个官方页面、条款怎么写、哪些品牌方撤了图标)属于内部记录,不公开;
 那边查完了、确认能收,再往这边加图标 + `catalog.tsv` 一行。
 
 **禁商用(CC-BY-NC)、禁改(CC-BY-ND)、条款各异的素材不收。**

@@ -29,9 +29,8 @@ Icons, three thousand-odd brand marks are all there, and it supplies both the so
 per-icon licence (`si-manifest.json`). `bootstrap:` is a third-party library imported whole.
 
 How that call was made — which official page was read, how the terms are worded, which brands
-have withdrawn their icon — is in
-[iconbase/mneme's story](https://github.com/iconbase/mneme/blob/main/story/legal/261117.icon-brand-licensing/README.md).
-Once it is checked there and confirmed fit, the icon plus one `catalog.tsv` line goes in here.
+have withdrawn their icon — is internal and not published.
+Once it is checked and confirmed fit, the icon plus one `catalog.tsv` line goes in here.
 
 **Non-commercial (CC-BY-NC), no-derivatives (CC-BY-ND) and terms-that-vary material is not
 taken.**

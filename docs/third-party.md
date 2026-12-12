@@ -5,7 +5,7 @@
 
 元信息只有两层,都是机器可读的准绳:**分类级**在 [`cats.json`](../cats.json),
 **逐图标级**在 [`si-manifest.json`](../si-manifest.json)(只有 SI 给逐图标数据)。
-研究过程在 [iconbase/mneme 的 story](https://github.com/iconbase/mneme/blob/main/story/legal/261117.icon-brand-licensing/README.md)。
+研究过程属于内部记录,不公开。
 
 ## Simple Icons(`si:` 分类)
 

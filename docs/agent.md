@@ -734,8 +734,7 @@ curl -L https://codeload.github.com/iconbase/iconbase/tar.gz/refs/heads/main | t
 ## 10. 如何分析
 
 **我们不逐个分析品牌** —— 元信息来自来源自己:分类级在 `cats.json`,逐图标的在
-`si-manifest.json`(只有 SI 给逐图标数据)。研究过程在
-[iconbase/mneme 的 story](https://github.com/iconbase/mneme/blob/main/story/legal/261117.icon-brand-licensing/README.md)。
+`si-manifest.json`(只有 SI 给逐图标数据)。研究过程属于内部记录,不公开。
 
 **要查的时候,顺序是**:① 官方品牌页(官方 SVG/PNG 的直链、条款怎么写)→ ② 商标政策页
 (允许什么用法、要不要申请、有没有改色/留白/最小尺寸限制)→ ③ 素材出处(文件从哪来、

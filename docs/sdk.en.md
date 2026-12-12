@@ -70,8 +70,7 @@ command lines and the output has to match byte for byte — it runs in CI. A cha
 has to change both, or the website and the command line drift apart, and that kind of drift is
 impossible to chase down later.
 
-Composition exists in the JavaScript package only for now (porting it to Rust is tracked in
-[mneme #20](https://github.com/iconbase/mneme/issues/20)).
+Composition exists in the JavaScript package only for now (porting it to Rust is on the roadmap).
 
 ## License
 
