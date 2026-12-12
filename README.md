@@ -2,14 +2,8 @@
 
 图标数据 —— 图标本体与它们的元信息。
 
-> **In English** — iconbase is an icon library for architecture diagrams: 18,795 icons in 48
-> categories, addressed as `<cat>:<concept>` so the key reads like the picture. The icons come
-> with their provenance and their terms. Use them online at
-> `https://x-cmd.com/iconbase/i/<cat>/<concept>.svg`, or take the files from this repository.
-> For scripts and agents there is a command line and libraries — `cargo install iconbase` or
-> `npm i -g @iconbase/cli`, see [`docs/sdk.en.md`](docs/sdk.en.md). For agents, start at
-> [`llms.txt`](llms.txt); the English docs are `CONTRIBUTING.en.md`, `SKILL.en.md` and
-> `docs/*.en.md`.
+> **In English** — see [README.en.md](README.en.md). One document, one language: the
+> Chinese and English versions correspond to each other and are not mixed.
 
 ```
 icons/            图标本体(SVG,单行自包含)
@@ -32,7 +26,7 @@ compose.json      哪些图标适合被合成(上下 / 框内嵌图)—— 构�
 命令行与 SDK(`cargo install iconbase` / `npm i -g @iconbase/cli`)见 [docs/sdk.md](docs/sdk.md) ——
 数据从本仓的 release 取,与网页同一个源头。
 
-## 键名规范 · Key naming
+## 键名规范
 
 ```
 <cat>:<concept>            概念键 —— 别名,指向该分类当前推荐的版本
@@ -101,7 +95,7 @@ compose.json      哪些图标适合被合成(上下 / 框内嵌图)—— 构�
 
 分类的出处与许可是数据,记在 [`cats.json`](cats.json)。
 
-## 版本化:自绘那批会迭代 · Versions
+## 版本化:自绘那批会迭代
 
 自绘的分类(除 `aws` `azure` `gcp` `brand` `bootstrap` 外的全部)画风还会变。
 一个概念可以有多个版本 —— 那是**评审时的产物**(v0 → v1 是每轮打分打出来的),
@@ -127,7 +121,7 @@ compose.json      哪些图标适合被合成(上下 / 框内嵌图)—— 构�
   `aws:ec2` 既是具体键也是别名。
 - `catalog.tsv` 只写**具体版本**的键;别名由构建生成,写进去构建直接报错。
 
-## 怎么取图标 · Getting icons
+## 怎么取图标
 
 线上(已加工成 sprite 与清单,按需取):
 
@@ -149,7 +143,7 @@ compose.json      哪些图标适合被合成(上下 / 框内嵌图)—— 构�
 curl -O https://raw.githubusercontent.com/iconbase/iconbase/main/icons/infra/v0/server.svg
 ```
 
-## 索引:catalog.tsv · The index
+## 索引:catalog.tsv
 
 每行一条,制表符分隔:`<id>\t<中文>\t<English>`。
 
@@ -164,7 +158,7 @@ infra/v0:router	路由器	Router
 `catalog.tsv` 是唯一事实源 —— 构建会校验它跟 `icons/` 里的文件一一对应:
 多一行、少一行、id 写错,直接报错。
 
-## 品牌图形:来源与许可 · Brand marks
+## 品牌图形:来源与许可
 
 `si:` / `bootstrap:` 里是**别人的商标**。著作权那层(CC0 / MIT / 公有领域)
 好办,商标那层才是雷区。
@@ -182,7 +176,7 @@ infra/v0:router	路由器	Router
 结论逐条记在 [`NOTICE.md`](NOTICE.md);研究过程(查了哪个官方页面、条款怎么写、
 哪些品牌方撤了图标)属于内部记录,不公开。
 
-## 目录 · What is in here
+## 目录
 
 ```
 icons/<cat>/<concept>.svg       图标原文件 —— 平铺分类
@@ -196,13 +190,13 @@ licenses/                      第三方素材的许可原文
 docs/icon-sources.md           各分类素材从哪来
 ```
 
-## 加一个图标 · Adding an icon
+## 加一个图标
 
 见 [CONTRIBUTING.md](CONTRIBUTING.md)。规矩很短:文件放进 `icons/<cat>/`,
 `catalog.tsv` 补一行,新建分类要在 `cats.json` 登记,
 构建会替你卡住漏掉的。
 
-## 许可与出处 · Licensing
+## 许可与出处
 
 - 本仓自绘图标:Apache-2.0(见 `LICENSE`)。
 - AWS / Azure / GCP 标识:来自各厂商自己的官方图标包
@@ -211,7 +205,7 @@ docs/icon-sources.md           各分类素材从哪来
   [Google Cloud](https://cloud.google.com/icons)),原样取 SVG;
   商标归各自权利人所有,不得改色改形。详见 `NOTICE.md`。
 
-## 这个仓在生态里的位置 · Where this repository sits
+## 这个仓在生态里的位置
 
 | 仓 | 放什么 |
 | --- | --- |
