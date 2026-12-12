@@ -7,13 +7,8 @@ is worse than no icon at all. The rating exists to watch exactly that.
 
 | | Who rates | How | Lands in |
 | --- | --- | --- | --- |
-| **AI blind review** | a model, in batches | the same sheet three times, take the median; every cell carries its own concept label so the model does not drift down a column; looked at at 96/24/16px together | archived per category in [`ratings/`](../ratings/) |
+| **AI blind review** | model, in batches | batch scoring; the protocol is internal | [`ratings/`](../ratings/) archived per category |
 | **Human feedback** | you, no login | at the [rating desk](https://x-cmd.com/iconbase/rating): click a cell to score it, and write what is good or bad about it | stored in R2, shown next to the AI score |
-
-**The blind-review protocol**: every cell carries its own concept label (otherwise the model
-drifts), the icon goes in at its real size (16/24px is the size it actually appears at in a
-diagram — blown up to 96px you cannot see the problem), and three runs are taken with the
-median (single-run noise is about ±2 points).
 
 ## What the scores are for
 
@@ -21,15 +16,10 @@ Every icon has a **concept score** and a **craft score** (1–10 each). An avera
 no score at all, means **awaiting review**.
 
 Awaiting review does not mean "bad" — it means "nobody has looked at it yet". Those icons go
-into two queues:
+into the redesign queue: ordered by average score, redrawn one by one, and re-scored after.
 
-1. **The redesign queue** — ordered by average score, and worked the way the travel line was:
-   revise the master → promote → review on the version page
-2. **The human-review candidate pool** — the first batch of material for a human review
-   service later on
-
-Where it stands: all 32 self-drawn categories have real scores, roughly 230 icons are awaiting
-review, and the big ones are chem 31, military 23, education 23, aviation 15.
+The scores themselves are not published (they live in an internal repository). What is public
+is the **rule** — when an icon gets redrawn.
 
 ## How you can take part
 

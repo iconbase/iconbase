@@ -3,7 +3,7 @@ name: check
 # 数据自检 —— 与 service 仓的构建守同一套规矩(PR 与 push 都跑)。
 #
 # 同步 Simple Icons **不自动跑**:每周 SI 带来新品牌,收不收、许可怎么写、
-# 索引怎么接,都要人(或 agent)按 iconbase/mneme 的 skill 走一遍 ——
+# 索引怎么接,都要人(或 agent)按内部的 skill 走一遍 ——
 # 盲跑脚本会把没分析过的品牌直接带进库里。
 #
 # 要同步时:按那个 skill 走。
@@ -22,6 +22,17 @@ jobs:
           node-version: '20'
       # SVG 单行、索引与文件一一对应、分类登记、品牌许可记录齐备
       - run: node scripts/check.mjs
+
+      # 公开仓的文档里不许出现私有仓(#14):外人点进去是 404,
+      # 但泄的是内部结构 —— 有私有仓、它怎么存、按什么路径存。
+      - name: 查私有仓的痕迹
+        run: |
+          if grep -rInE 'iconbase/mneme|visionlint-dev/mneme' \
+               --include='*.md' --include='*.yml' --include='*.mjs' --include='*.json' \
+               --exclude-dir=review --exclude-dir=node_modules . ; then
+            echo '::error::公开仓里出现了私有仓的名字或链接 —— 去掉(mneme #14)'
+            exit 1
+          fi
 
       # 自绘图标也量一遍 —— 好不好认,24px 的格子里说了算
       # (第三方的不量:条款不许改,量了也改不得)
