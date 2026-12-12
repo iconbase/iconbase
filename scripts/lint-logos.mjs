@@ -76,5 +76,5 @@ if (errors.length) {
   console.error(`\n有 ${errors.length} 处硬错(图形出了画布)—— 裁切时会少一截,得改:`);
   for (const e of errors) console.error(`  ${e.file}`);
   if (process.env.LINT_LOGOS_STRICT) process.exit(1);
-  console.error('(还没当硬闸 —— 等这批改完,再设 LINT_LOGOS_STRICT 把 CI 卡上)');
+  console.error('(CI 已设 LINT_LOGOS_STRICT —— 这里会失败并卡住)');
 }

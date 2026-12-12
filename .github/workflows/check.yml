@@ -26,6 +26,9 @@ jobs:
       # 自绘图标也量一遍 —— 好不好认,24px 的格子里说了算
       # (第三方的不量:条款不许改,量了也改不得)
       - name: 量自绘图标
+        env:
+          # 硬错(图形出了画布)当闸 —— 裁切时会少一截,不许进仓
+          LINT_LOGOS_STRICT: '1'
         run: |
           npm install -g visionlint@0.5.2
           node scripts/lint-logos.mjs
